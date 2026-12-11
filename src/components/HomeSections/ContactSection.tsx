@@ -20,7 +20,19 @@ import { siteConfig } from "@/config/site";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { sendContactAction } from "@/utils/send-contact";
 
-export const ContactSection = () => {
+interface ContactSectionProps {
+  compact?: boolean;
+  title?: string;
+  subtitle?: string;
+  messagePlaceholder?: string;
+}
+
+export const ContactSection = ({
+  compact = false,
+  title,
+  subtitle,
+  messagePlaceholder,
+}: ContactSectionProps = {}) => {
   const t = useTranslations("Contact");
   const [isPending, startTransition] = useTransition();
   const [copied, setCopied] = useState(false);
@@ -60,22 +72,17 @@ export const ContactSection = () => {
     });
   };
 
-  return (
-    <section
-      id="contact"
-      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10"
-    >
-      <Container size="md">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-2 space-y-6 text-center lg:text-left">
-            <div className="space-y-4">
-              <Heading level="h2" className="tracking-tight">
-                {t("title")}
-              </Heading>
-              <Text size="lead" className="text-base-content/80">
-                {t("subtitle")}
-              </Text>
-            </div>
+  const content = (
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-start">
+      <div className="lg:col-span-2 space-y-6 text-center lg:text-left">
+        <div className="space-y-4">
+          <Heading level="h2" className="tracking-tight">
+            {title ?? t("title")}
+          </Heading>
+          <Text size="lead" className="text-base-content/80">
+            {subtitle ?? t("subtitle")}
+          </Text>
+        </div>
 
             <div className="pt-4 border-t border-base-content/10 space-y-3">
               <Text size="sm" className="text-base-content/70">
@@ -155,6 +162,7 @@ export const ContactSection = () => {
               />
               <Textarea
                 label={t("label_message")}
+                placeholder={messagePlaceholder ?? t("placeholder_message")}
                 {...register("message")}
                 error={
                   errors.message ? t(`errors.${errors.message.message}`) : ""
@@ -168,7 +176,22 @@ export const ContactSection = () => {
         </Card>
           </div>
         </div>
-      </Container>
+  );
+
+  if (compact) {
+    return (
+      <section className="pt-12 mt-12 border-t border-base-content/10">
+        {content}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="contact"
+      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10"
+    >
+      <Container size="md">{content}</Container>
     </section>
   );
 };
