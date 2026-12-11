@@ -18,6 +18,54 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
 // Sanity requires a unique _key on every item of an array of objects.
 const generateKey = () => crypto.randomBytes(8).toString("hex");
 
+// Upload local project images (deduplicated by SHA-1) or preserve existing
+// Sanity images when a project markdown file does not declare `images`.
+async function resolveProjectImages(doc) {
+  if (doc._type !== "project") return;
+
+  if (Array.isArray(doc.images)) {
+    const resolved = [];
+    for (const imgPath of doc.images) {
+      if (typeof imgPath !== "string" || !imgPath.trim()) {
+        throw new Error(`Invalid image path in ${doc._id}: ${imgPath}`);
+      }
+      const absPath = path.resolve(process.cwd(), imgPath);
+      if (!fs.existsSync(absPath)) {
+        throw new Error(`Project image not found: ${absPath}`);
+      }
+      const buffer = fs.readFileSync(absPath);
+      const sha1 = crypto.createHash("sha1").update(buffer).digest("hex");
+
+      let assetId = await client.fetch(
+        `*[_type == "sanity.imageAsset" && sha1hash == $sha1][0]._id`,
+        { sha1 },
+      );
+
+      if (!assetId) {
+        const uploaded = await client.assets.upload("image", buffer, {
+          filename: path.basename(absPath),
+        });
+        assetId = uploaded._id;
+      }
+
+      resolved.push({
+        _type: "image",
+        _key: generateKey(),
+        asset: { _type: "reference", _ref: assetId },
+      });
+    }
+    doc.images = resolved;
+  } else if (doc.images === undefined) {
+    const existingImages = await client.fetch(
+      `*[_id == $id][0].images`,
+      { id: doc._id },
+    );
+    if (Array.isArray(existingImages) && existingImages.length > 0) {
+      doc.images = existingImages;
+    }
+  }
+}
+
 const parseMarkdownList = (text) => {
   if (!text) return [];
   return text
@@ -191,6 +239,7 @@ async function processFile(filePath) {
   try {
     normalizeDates(sanityDoc);
     validateLighthouse(sanityDoc);
+    await resolveProjectImages(sanityDoc);
     const result = await client.createOrReplace(sanityDoc);
     console.log(
       `✅ [${result._type}] Synced: ${result.title?.en || result.title || result._id}`,
