@@ -47,6 +47,6 @@ yarn-error.log*
 next-env.d.ts
 
 # Local agent links (shared standards)
-/.agent/skills/
-/.agent/skills.json
-/.agent/rules/base-conventions.md
+/.agents/skills/
+/.agents/skills.json
+/.agents/rules/base-conventions.md

@@ -28,7 +28,7 @@ export const Navbar = () => {
       aria-label={t("mainNavLabel")}
       className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
         isScrolled
-          ? "bg-base-100/80 backdrop-blur-md border-base-content/10 py-3"
+          ? "bg-base-100/95 backdrop-blur-md border-base-content/10 py-3"
           : "bg-transparent border-transparent py-5"
       }`}
     >

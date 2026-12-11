@@ -53,11 +53,11 @@ export async function sendContactAction(data: ContactFormData) {
       subject: `Nuevo mensaje de contacto de ${name}`,
       replyTo: email,
       html: `
-        <div style="font-family: sans-serif; padding: 20px; color: #333;">
-          <h2 style="color: #000;">Has recibido un nuevo mensaje</h2>
+        <div style="font-family: Ubuntu, sans-serif; padding: 20px; color: #282524;">
+          <h2 style="color: #302B6E; border-left: 4px solid #2DD287; padding-left: 12px;">Has recibido un nuevo mensaje</h2>
           <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;" />
+          <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 20px 0;" />
           <p><strong>Mensaje:</strong></p>
           <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
         </div>

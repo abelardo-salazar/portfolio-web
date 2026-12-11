@@ -31,7 +31,11 @@ export const HeroSection = () => {
       <Container size="lg">
         <div className="text-center space-y-8">
           <div className="flex justify-center">
-            <Badge variant="secondary" size="lg" className="gap-2">
+            <Badge
+              variant="outline"
+              size="lg"
+              className="gap-2 border-primary/30"
+            >
               <span
                 aria-hidden="true"
                 className="w-2 h-2 rounded-full bg-[#2DD287]"

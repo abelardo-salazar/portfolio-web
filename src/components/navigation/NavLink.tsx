@@ -11,9 +11,12 @@ interface NavLinkProps {
 }
 
 export const NavLink = ({ href, children, pathname, locale }: NavLinkProps) => {
+  const targetPath = `/${locale}${href === "/" ? "" : href}`;
   const activePath =
-    pathname === `/${locale}${href === "/" ? "" : href}` ||
-    (pathname === `/${locale}` && href === "/");
+    href === "/"
+      ? pathname === `/${locale}`
+      : !href.startsWith("#") &&
+        (pathname === targetPath || pathname.startsWith(`${targetPath}/`));
 
   return (
     <Button
