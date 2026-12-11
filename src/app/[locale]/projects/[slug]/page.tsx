@@ -18,6 +18,7 @@ import {
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectLighthouse } from "@/components/projects/ProjectLighthouse";
 import { CoreUiShowcase } from "@/components/projects/CoreUiShowcase";
+import { ContactSection } from "@/components/HomeSections/ContactSection";
 import { getProjects, getProjectBySlug } from "@/sanity/lib/api";
 
 interface ProjectPageProps {
@@ -230,7 +231,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <nav
           aria-label={t("title")}
-          className="border-t border-base-content/10 pt-10 mt-14 flex flex-col gap-6"
+          className="border-t border-base-content/10 pt-10 mt-14"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prevProject ? (
@@ -265,16 +266,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </Link>
             )}
           </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-base-300/45 dark:bg-base-200/50 border border-base-content/10">
-            <Text size="sm" className="text-base-content/85">
-              {t("navigation.contactPrompt")}
-            </Text>
-            <Button variant="primary" size="sm" shape="pill" asChild>
-              <Link href={`/${locale}#contact`}>{t("navigation.contactCta")}</Link>
-            </Button>
-          </div>
         </nav>
+
+        <ContactSection
+          compact
+          title={t("navigation.contactPrompt")}
+          subtitle={t("navigation.contactSubtitle")}
+          messagePlaceholder={t("navigation.contactPlaceholder", {
+            project: project.title[l],
+          })}
+        />
       </Container>
     </div>
   );

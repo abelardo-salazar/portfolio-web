@@ -111,7 +111,9 @@
       "previous": "Proyecto anterior",
       "next": "Siguiente proyecto",
       "contactPrompt": "¿Te interesa hablar sobre este trabajo?",
-      "contactCta": "Hablemos"
+      "contactCta": "Hablemos",
+      "contactSubtitle": "Escríbeme sobre este proyecto o un rol frontend y te respondo directo.",
+      "contactPlaceholder": "Cuéntame qué te interesó de {project} o sobre el rol..."
     }
   },
   "Metadata": {
