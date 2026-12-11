@@ -81,6 +81,37 @@
         "mobile": "Mobile",
         "desktop": "Desktop"
       }
+    },
+    "coreUiShowcase": {
+      "title": "Interactive Preview",
+      "subtitle": "Real @abelardo-salazar/core-ui-design-system components running live on this site.",
+      "inputLabel": "Input (clearable)",
+      "inputPlaceholder": "Type up to 20 characters...",
+      "clearInput": "Clear text",
+      "buttonsLabel": "Button and Badge variants",
+      "primaryAction": "Primary",
+      "secondaryAction": "Secondary",
+      "outlineAction": "Outline",
+      "progressLabel": "ProgressRing · {count}/{max} chars",
+      "progressAriaLabel": "ProgressRing: {count} of {max} characters",
+      "toastTriggered": "Toast triggered from Button ({variant})",
+      "badgeAccessible": "WCAG AA",
+      "badgeTreeShaken": "Tree-shaken"
+    },
+    "coreUiHighlights": {
+      "title": "Measurable Impact",
+      "bundleLabel": "Tree-shaking (Button)",
+      "bundleValue": "~270 kB → ~33 kB",
+      "packagingLabel": "Packaging",
+      "packagingValue": "ESM · preserveModules",
+      "primitivesLabel": "Accessible Primitives",
+      "primitivesValue": "Radix UI + cmdk"
+    },
+    "navigation": {
+      "previous": "Previous project",
+      "next": "Next project",
+      "contactPrompt": "Interested in discussing this work?",
+      "contactCta": "Get in touch"
     }
   },
   "Metadata": {

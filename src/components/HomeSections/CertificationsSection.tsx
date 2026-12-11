@@ -31,7 +31,7 @@ export const CertificationsSection = ({
   return (
     <section
       id="certifications"
-      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10 bg-base-200/30"
+      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10 bg-base-300/45 dark:bg-base-200/50"
     >
       <Container size="md">
         <MotionReveal>

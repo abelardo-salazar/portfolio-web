@@ -65,62 +65,66 @@ export const ContactSection = () => {
       id="contact"
       className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10"
     >
-      <Container size="sm">
-        <div className="text-center mb-8">
-          <Heading level="h2" className="mb-4 tracking-tight">
-            {t("title")}
-          </Heading>
-          <Text size="lead" className="text-base-content/80">
-            {t("subtitle")}
-          </Text>
-        </div>
+      <Container size="md">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-2 space-y-6 text-center lg:text-left">
+            <div className="space-y-4">
+              <Heading level="h2" className="tracking-tight">
+                {t("title")}
+              </Heading>
+              <Text size="lead" className="text-base-content/80">
+                {t("subtitle")}
+              </Text>
+            </div>
 
-        <div className="flex flex-col items-center gap-3 mb-8">
-          <Text size="sm" className="text-base-content/70">
-            {t("directChannels")}
-          </Text>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              shape="pill"
-              onClick={handleCopyEmail}
-              aria-label={t("copyEmail")}
-              className="gap-2"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-[#2DD287]" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
-              {siteConfig.links.email}
-            </Button>
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-            </Button>
+            <div className="pt-4 border-t border-base-content/10 space-y-3">
+              <Text size="sm" className="text-base-content/70">
+                {t("directChannels")}
+              </Text>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  shape="pill"
+                  onClick={handleCopyEmail}
+                  aria-label={t("copyEmail")}
+                  className="gap-2"
+                >
+                  {copied ? (
+                    <Check className="w-4 h-4 text-secondary" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                  {siteConfig.links.email}
+                </Button>
+                <Button variant="ghost" size="icon" shape="pill" asChild>
+                  <a
+                    href={siteConfig.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                </Button>
+                <Button variant="ghost" size="icon" shape="pill" asChild>
+                  <a
+                    href={siteConfig.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <Card>
-          <CardContent className="pt-8">
+          <div className="lg:col-span-3">
+            <Card>
+              <CardContent className="p-6 md:p-8">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Anti-spam honeypot: invisible to people, tempting to bots
                   that autofill every input they find. Don't render it visible
@@ -162,6 +166,8 @@ export const ContactSection = () => {
             </form>
           </CardContent>
         </Card>
+          </div>
+        </div>
       </Container>
     </section>
   );

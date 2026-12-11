@@ -6,17 +6,9 @@ import {
   Container,
   Text,
   Button,
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetBody,
-  SheetTitle,
-  SheetDescription,
 } from "@abelardo-salazar/core-ui-design-system";
 import { siteConfig } from "@/config/site";
-import { SystemSettings } from "../preferences/SystemSettings";
-import { Settings, Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export const Footer = () => {
   const t = useTranslations();
@@ -87,36 +79,6 @@ export const Footer = () => {
               <Mail className="w-5 h-5" />
             </Link>
           </Button>
-        </div>
-
-        <div className="flex items-center w-full md:w-auto justify-center md:justify-end">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                shape="pill"
-                className="w-full md:w-auto"
-              >
-                <Settings className="w-4 h-4" />
-                {t("Footer.preferences")}
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              closeLabel={t("Footer.closeSettings")}
-            >
-              <SheetHeader>
-                <SheetTitle>{t("Footer.settingsTitle")}</SheetTitle>
-                <SheetDescription>
-                  {t("Footer.settingsDescription")}
-                </SheetDescription>
-              </SheetHeader>
-              <SheetBody>
-                <SystemSettings />
-              </SheetBody>
-            </SheetContent>
-          </Sheet>
         </div>
       </Container>
     </footer>

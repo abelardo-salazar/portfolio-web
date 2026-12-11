@@ -117,7 +117,13 @@ export const ProjectBrowser = ({ projects }: { projects: Project[] }) => {
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+        <div
+          className={`grid ${
+            filteredProjects.length <= 2
+              ? "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          } gap-6 pt-8`}
+        >
           {filteredProjects.length > 0 ? (
             filteredProjects.map((project, index) => (
               <ProjectCard

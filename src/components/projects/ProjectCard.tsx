@@ -52,7 +52,7 @@ export const ProjectCard = ({ project, index, locale }: ProjectCardProps) => {
           <CardTitle className="tracking-tight">
             {project.title[locale]}
           </CardTitle>
-          <CardDescription className="text-base-content/80">
+          <CardDescription className="text-base-content/80 line-clamp-3">
             {project.description[locale]}
           </CardDescription>
         </CardHeader>
