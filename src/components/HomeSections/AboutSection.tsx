@@ -23,18 +23,21 @@ export const AboutSection = ({ profile }: AboutSectionProps) => {
   const paragraphs = profile.bio[locale] || [];
 
   return (
-    <section id="about" className="py-10 md:py-32 scroll-mt-20">
+    <section
+      id="about"
+      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10 bg-base-200/30"
+    >
       <Container size="md">
         <div
           className={`grid gap-12 items-center ${profile.image ? "lg:grid-cols-2" : ""}`}
         >
           <MotionReveal>
             <div className="space-y-6">
-              <Heading level="h2" className="mb-6">
+              <Heading level="h2" className="mb-6 tracking-tight">
                 {t("title")}
               </Heading>
 
-              <div className="space-y-4 text-base-content">
+              <div className="space-y-4 text-base-content/85">
                 {paragraphs.map((paragraph, index) => (
                   <Text key={index} className="leading-relaxed text-lg">
                     {paragraph}

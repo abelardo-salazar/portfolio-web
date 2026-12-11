@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import {
   Container,
   Heading,
@@ -15,12 +15,26 @@ import {
   Button,
   toast,
 } from "@abelardo-salazar/core-ui-design-system";
+import { Check, Copy, Github, Linkedin } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { sendContactAction } from "@/utils/send-contact";
 
 export const ContactSection = () => {
   const t = useTranslations("Contact");
   const [isPending, startTransition] = useTransition();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.links.email);
+      setCopied(true);
+      toast.success(t("emailCopied"));
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error(t("emailCopyError"));
+    }
+  };
 
   const {
     register,
@@ -47,13 +61,62 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-10 md:py-32 scroll-mt-20">
+    <section
+      id="contact"
+      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10"
+    >
       <Container size="sm">
-        <div className="text-center mb-12">
-          <Heading level="h2" className="mb-4">
+        <div className="text-center mb-8">
+          <Heading level="h2" className="mb-4 tracking-tight">
             {t("title")}
           </Heading>
-          <Text size="lead">{t("subtitle")}</Text>
+          <Text size="lead" className="text-base-content/80">
+            {t("subtitle")}
+          </Text>
+        </div>
+
+        <div className="flex flex-col items-center gap-3 mb-8">
+          <Text size="sm" className="text-base-content/70">
+            {t("directChannels")}
+          </Text>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              shape="pill"
+              onClick={handleCopyEmail}
+              aria-label={t("copyEmail")}
+              className="gap-2"
+            >
+              {copied ? (
+                <Check className="w-4 h-4 text-[#2DD287]" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
+              {siteConfig.links.email}
+            </Button>
+            <Button variant="ghost" size="icon" shape="pill" asChild>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </Button>
+            <Button variant="ghost" size="icon" shape="pill" asChild>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            </Button>
+          </div>
         </div>
 
         <Card>

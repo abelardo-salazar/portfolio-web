@@ -28,7 +28,7 @@ export default async function Home() {
     "@type": "Person",
     name: siteConfig.name,
     url: siteConfig.url,
-    jobTitle: "Senior Frontend Engineer",
+    jobTitle: "Frontend Developer",
     sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
     knowsAbout: siteConfig.keywords,
   };
@@ -40,10 +40,10 @@ export default async function Home() {
       />
       <div className="min-h-screen bg-base-100">
         <HeroSection />
-        <AboutSection profile={profile} />
-        <ExperienceSection experiences={experiences} />
-        <SkillsSection skills={skills} />
         <ProjectSection projects={featuredProjects} />
+        <ExperienceSection experiences={experiences} />
+        <AboutSection profile={profile} />
+        <SkillsSection skills={skills} />
         <CertificationsSection certifications={certifications} />
         <ContactSection />
       </div>

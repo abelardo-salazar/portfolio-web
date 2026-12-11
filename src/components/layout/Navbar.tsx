@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Container } from "@abelardo-salazar/core-ui-design-system";
+import { Button, Container } from "@abelardo-salazar/core-ui-design-system";
 import { navLinks } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { NavLink } from "../navigation/NavLink";
@@ -11,13 +11,17 @@ import { MobileMenu } from "../navigation/MobileMenu";
 import { useScroll } from "@/hooks/use-scroll";
 import Image from "next/image";
 import { useThemeManager } from "@/hooks/use-theme-manager";
+import { useLocaleManager } from "@/hooks/use-locale-manager";
+import { Languages, Moon, Sun } from "lucide-react";
 
 export const Navbar = () => {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations("Navbar");
   const isScrolled = useScroll(20);
-  const { isDark, isMounted } = useThemeManager();
+  const { isDark, toggleTheme, isMounted } = useThemeManager();
+  const { currentLocale, switchLocale } = useLocaleManager();
+  const nextLocale = currentLocale === "es" ? "en" : "es";
 
   return (
     <nav
@@ -69,6 +73,36 @@ export const Navbar = () => {
               {t(link.labelKey)}
             </NavLink>
           ))}
+
+          <div className="flex items-center gap-1 ml-2 pl-2 border-l border-base-content/10">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => switchLocale(nextLocale)}
+              aria-label={t("switchLanguage")}
+              className="gap-1.5 font-mono text-xs uppercase"
+            >
+              <Languages className="w-4 h-4" />
+              {currentLocale.toUpperCase()}
+            </Button>
+
+            {!isMounted ? (
+              <div className="w-9 h-9" aria-hidden="true" />
+            ) : (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => toggleTheme(!isDark)}
+                aria-label={t("toggleTheme")}
+              >
+                {isDark ? (
+                  <Sun className="w-4 h-4" />
+                ) : (
+                  <Moon className="w-4 h-4" />
+                )}
+              </Button>
+            )}
+          </div>
         </div>
 
         <MobileMenu />

@@ -33,7 +33,7 @@ export const Footer = () => {
           <Text weight="bold" className="text-lg">
             {siteConfig.name}
           </Text>
-          <Text size="sm" className="text-base-content">
+          <Text size="sm" className="text-base-content/70">
             © {currentYear} • {t("Footer.role")}
           </Text>
         </div>

@@ -33,12 +33,12 @@ export const CertificationCard = ({
             </Text>
           </div>
 
-          <Heading level="h3" className="text-xl mb-3">
+          <Heading level="h3" className="text-xl mb-3 tracking-tight">
             {certification.title[locale]}
           </Heading>
 
           {certification.description && (
-            <Text size="sm" className="text-base-content mb-6 flex-grow">
+            <Text size="sm" className="text-base-content/80 mb-6 flex-grow">
               {certification.description[locale]}
             </Text>
           )}
@@ -54,7 +54,7 @@ export const CertificationCard = ({
           )}
 
           <div className="mt-auto pt-4 border-t border-base-content/10 flex items-center justify-between">
-            <Text size="sm" className="text-base-content">
+            <Text size="sm" className="text-base-content/70">
               {new Intl.DateTimeFormat(locale, {
                 year: "numeric",
                 month: "long",
