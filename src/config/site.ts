@@ -11,6 +11,7 @@ export const siteConfig = {
   links: {
     github: "https://github.com/abelardo-salazar",
     linkedin: "https://www.linkedin.com/in/abelardo-salazar/",
+    email: "abelardosalazar94@gmail.com",
   },
   keywords: ["React", "Next.js", "TypeScript", "Design Systems"],
 };

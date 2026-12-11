@@ -37,6 +37,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
+    metadataBase: new URL(baseUrl),
     title: {
       template: `%s | ${siteConfig.name}`,
       default: `${siteConfig.name} | ${t("title")}`,
@@ -54,14 +55,14 @@ export async function generateMetadata({
       locale: locale === "es" ? "es_VE" : "en_US",
       url: `${siteConfig.url}/${locale}`,
       siteName: siteConfig.name,
-      // images: [
-      //   {
-      //     url: "/og-image.png",
-      //     width: 1200,
-      //     height: 630,
-      //     alt: "Abelardo Salazar Portfolio",
-      //   },
-      // ],
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Abelardo Salazar — Frontend Developer",
+        },
+      ],
     },
   };
 }

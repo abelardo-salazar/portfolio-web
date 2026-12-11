@@ -5,7 +5,6 @@ import {
   Container,
   Heading,
   Text,
-  Badge,
   Card,
   CardContent,
 } from "@abelardo-salazar/core-ui-design-system";
@@ -23,14 +22,19 @@ export const SkillsSection = ({ skills }: SkillsSectionProps) => {
   if (!skills) return null;
 
   return (
-    <section id="skills" className="py-10 md:py-32 scroll-mt-20 bg-base-100">
-      <Container size="lg">
+    <section
+      id="skills"
+      className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10 bg-base-100"
+    >
+      <Container size="md">
         <MotionReveal>
           <div className="mb-12 text-center md:text-left">
-            <Heading level="h2" className="mb-4">
+            <Heading level="h2" className="mb-4 tracking-tight">
               {t("title")}
             </Heading>
-            <Text size="lead">{t("subtitle")}</Text>
+            <Text size="lead" className="text-base-content/80">
+              {t("subtitle")}
+            </Text>
           </div>
         </MotionReveal>
 
@@ -43,18 +47,15 @@ export const SkillsSection = ({ skills }: SkillsSectionProps) => {
                     {t("technical")}
                   </Heading>
                 </div>
-                <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="w-full flex flex-wrap gap-2.5">
                   {skills.technical?.map((skill, index) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-3 rounded-lg bg-base-content/5 border border-base-content/10 hover:border-primary/30 transition-colors"
+                      className="px-3.5 py-2 rounded-lg bg-base-content/5 border border-base-content/10 hover:border-primary/30 transition-colors"
                     >
-                      <Text weight="bold" className="text-sm">
+                      <Text weight="medium" className="text-sm">
                         {skill.name}
                       </Text>
-                      <Badge variant="secondary">
-                        {t(`levels.${skill.level}`)}
-                      </Badge>
                     </div>
                   ))}
                 </div>

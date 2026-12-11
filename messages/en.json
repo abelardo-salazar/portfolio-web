@@ -9,7 +9,9 @@
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "mainNavLabel": "Main",
-    "mobileNavLabel": "Mobile menu"
+    "mobileNavLabel": "Mobile menu",
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle theme"
   },
   "About": {
     "title": "About Me"
@@ -17,9 +19,10 @@
   "Hero": {
     "available": "Open to remote frontend roles",
     "title": "I build the tooling teams start from",
-    "description": "Junior Frontend Developer working in React, Next.js, and TypeScript. Creator of Core UI, a versioned, accessible design system.",
+    "description": "Frontend Developer working in React, Next.js, and TypeScript. Creator of Core UI, a versioned, accessible design system.",
     "projects": "See Projects",
     "cv": "Download CV",
+    "contact": "Go to contact",
     "scrollToNext": "Scroll to next section"
   },
   "Experience": {
@@ -48,6 +51,7 @@
     "metaDescription": "Abelardo Salazar's projects: Core UI, a React design system, and a bilingual Next.js portfolio with Sanity.",
     "backToProjects": "Back to Projects",
     "visitLive": "Visit Live Site",
+    "liveDemo": "Live",
     "overview": "Project Overview",
     "technologies": "Technologies Used",
     "keyFeatures": "Key Features",
@@ -80,8 +84,8 @@
     }
   },
   "Metadata": {
-    "title": "Junior Frontend Developer",
-    "description": "Portfolio of Abelardo Salazar, a Junior Frontend Developer working in React, Next.js, and TypeScript, and creator of the Core UI design system."
+    "title": "Frontend Developer",
+    "description": "Portfolio of Abelardo Salazar, a Frontend Developer working in React, Next.js, and TypeScript, and creator of the Core UI design system."
   },
   "Footer": {
     "settingsTitle": "Settings",
@@ -89,7 +93,7 @@
     "settingsDescription": "Customize your visual experience in my portfolio",
     "language": "Language",
     "appearance": "Appearance",
-    "role": "Junior Frontend Developer",
+    "role": "Frontend Developer",
     "contactForm": "Go to contact form",
     "closeSettings": "Close settings"
   },
@@ -111,6 +115,10 @@
     "success_title": "Message Sent!",
     "success_message": "Thank you for reaching out. I will get back to you as soon as possible.",
     "error_generic": "There was an error sending your message. Please try again.",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied to clipboard",
+    "emailCopyError": "Could not copy email",
+    "directChannels": "Or reach out directly",
     "errors": {
       "name_min": "The name must be at least 2 characters long.",
       "name_max": "The name must be at most 100 characters long.",

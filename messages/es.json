@@ -9,7 +9,9 @@
     "closeMenu": "Cerrar menú",
     "skipToContent": "Saltar al contenido",
     "mainNavLabel": "Principal",
-    "mobileNavLabel": "Menú móvil"
+    "mobileNavLabel": "Menú móvil",
+    "switchLanguage": "Cambiar idioma",
+    "toggleTheme": "Cambiar tema"
   },
   "About": {
     "title": "Sobre mí"
@@ -17,9 +19,10 @@
   "Hero": {
     "available": "Disponible para roles frontend remotos",
     "title": "Construyo el tooling del que parten los equipos",
-    "description": "Junior Frontend Developer en React, Next.js y TypeScript. Creador de Core UI, un design system accesible y versionado.",
+    "description": "Frontend Developer en React, Next.js y TypeScript. Creador de Core UI, un design system accesible y versionado.",
     "projects": "Ver Proyectos",
     "cv": "Descargar CV",
+    "contact": "Ir a contacto",
     "scrollToNext": "Ir a la siguiente sección"
   },
   "Experience": {
@@ -48,6 +51,7 @@
     "metaDescription": "Proyectos de Abelardo Salazar: Core UI, un design system en React, y un portafolio bilingüe en Next.js con Sanity.",
     "backToProjects": "Volver a proyectos",
     "visitLive": "Visitar sitio",
+    "liveDemo": "Demo",
     "overview": "Resumen del proyecto",
     "technologies": "Tecnologías utilizadas",
     "keyFeatures": "Características principales",
@@ -80,8 +84,8 @@
     }
   },
   "Metadata": {
-    "title": "Junior Frontend Developer",
-    "description": "Portafolio de Abelardo Salazar, Junior Frontend Developer en React, Next.js y TypeScript, y creador del design system Core UI."
+    "title": "Frontend Developer",
+    "description": "Portafolio de Abelardo Salazar, Frontend Developer en React, Next.js y TypeScript, y creador del design system Core UI."
   },
   "Footer": {
     "settingsTitle": "Configuración",
@@ -89,7 +93,7 @@
     "settingsDescription": "Personaliza tu experiencia visual en mi portafolio",
     "language": "Idioma",
     "appearance": "Apariencia",
-    "role": "Junior Frontend Developer",
+    "role": "Frontend Developer",
     "contactForm": "Ir al formulario de contacto",
     "closeSettings": "Cerrar configuración"
   },
@@ -111,6 +115,10 @@
     "success_title": "¡Mensaje enviado!",
     "success_message": "Gracias por escribir. Me pondré en contacto contigo lo antes posible.",
     "error_generic": "Hubo un error al enviar. Por favor, intenta de nuevo.",
+    "copyEmail": "Copiar correo",
+    "emailCopied": "Correo copiado al portapapeles",
+    "emailCopyError": "No se pudo copiar el correo",
+    "directChannels": "O contáctame directamente",
     "errors": {
       "name_min": "El nombre debe tener al menos 2 caracteres.",
       "name_max": "El nombre puede tener como máximo 100 caracteres.",

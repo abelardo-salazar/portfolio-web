@@ -42,7 +42,10 @@ export const ExperienceItem = ({
 
         <ul className="space-y-2 mb-4 list-disc pl-5 marker:text-primary">
           {description.map((achievement, i) => (
-            <li key={i} className="text-sm text-base-content leading-relaxed">
+            <li
+              key={i}
+              className="text-sm text-base-content/80 leading-relaxed"
+            >
               {achievement}
             </li>
           ))}
