@@ -11,7 +11,6 @@ import {
   Button,
 } from "@abelardo-salazar/core-ui-design-system";
 import Link from "next/link";
-import Image from "next/image";
 import { ExternalLink, Github } from "lucide-react";
 import { MotionReveal } from "../ui/MotionReveal";
 
@@ -29,17 +28,6 @@ export const ProjectCard = ({ project, index, locale }: ProjectCardProps) => {
   return (
     <MotionReveal delay={index * 0.1}>
       <Card className="h-full flex flex-col overflow-hidden hover:border-primary/50 transition-colors">
-        {project.images?.[0] && (
-          <div className="relative aspect-video w-full overflow-hidden border-b border-base-content/10 bg-base-200">
-            <Image
-              src={project.images[0]}
-              alt={t("gallery.mainAlt", { title: project.title[locale] })}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </div>
-        )}
         <CardHeader className="flex-grow">
           <div className="flex justify-between items-center mb-3">
             <span className="text-xs font-mono text-base-content/70">
