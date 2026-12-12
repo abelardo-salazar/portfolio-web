@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { ExternalLink, Github } from "lucide-react";
 import { MotionReveal } from "../ui/MotionReveal";
+import { renderInlineCode } from "@/utils/inline-code";
 
 interface ProjectCardProps {
   project: Project;
@@ -41,7 +42,7 @@ export const ProjectCard = ({ project, index, locale }: ProjectCardProps) => {
             {project.title[locale]}
           </CardTitle>
           <CardDescription className="text-base-content/80 line-clamp-3">
-            {project.description[locale]}
+            {renderInlineCode(project.description[locale])}
           </CardDescription>
         </CardHeader>
         <CardContent className="mt-auto">

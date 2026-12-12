@@ -20,6 +20,7 @@ import { ProjectLighthouse } from "@/components/projects/ProjectLighthouse";
 import { CoreUiShowcase } from "@/components/projects/CoreUiShowcase";
 import { ContactSection } from "@/components/HomeSections/ContactSection";
 import { getProjects, getProjectBySlug } from "@/sanity/lib/api";
+import { renderInlineCode, stripInlineCode } from "@/utils/inline-code";
 
 interface ProjectPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 
   return {
     title: `${project.title[locale as "es" | "en"]} | ${t("title")}`,
-    description: project.description[locale as "es" | "en"],
+    description: stripInlineCode(project.description[locale as "es" | "en"]),
   };
 }
 
@@ -131,7 +132,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {t("overview")}
               </Heading>
               <Text size="lg" className="leading-relaxed text-base-content/85">
-                {project.description[l]}
+                {renderInlineCode(project.description[l])}
               </Text>
             </section>
 

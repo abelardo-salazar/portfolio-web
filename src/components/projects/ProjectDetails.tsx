@@ -1,27 +1,12 @@
 "use client";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { Heading, Text } from "@abelardo-salazar/core-ui-design-system";
+import { renderInlineCode } from "@/utils/inline-code";
 
 interface SectionProps {
   title: string;
   items: string[];
 }
-
-const renderInlineCode = (text: string) => {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, idx) =>
-    part.startsWith("`") && part.endsWith("`") ? (
-      <code
-        key={idx}
-        className="px-1.5 py-0.5 rounded bg-base-content/10 font-mono text-xs text-base-content"
-      >
-        {part.slice(1, -1)}
-      </code>
-    ) : (
-      part
-    ),
-  );
-};
 
 export const ProjectFeatures = ({
   title,
