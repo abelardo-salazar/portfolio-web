@@ -14,7 +14,10 @@ export const ProjectFeatures = ({
   columns = 2,
 }: SectionProps & { columns?: 2 | 3 }) => (
   <section className="space-y-6">
-    <Heading level="h3" className="text-2xl font-bold tracking-tight">
+    <Heading
+      level="h3"
+      className="text-xl md:text-2xl lg:text-2xl font-bold tracking-tight"
+    >
       {title}
     </Heading>
     <div
@@ -41,7 +44,10 @@ export const ProjectChallenges = ({ title, items }: SectionProps) => (
   <section className="space-y-6 p-8 rounded-2xl bg-primary/5 border border-primary/10">
     <div className="flex items-center gap-3 mb-2">
       <AlertCircle className="w-6 h-6 text-primary" />
-      <Heading level="h3" className="text-2xl font-bold tracking-tight">
+      <Heading
+        level="h3"
+        className="text-xl md:text-2xl lg:text-2xl font-bold tracking-tight"
+      >
         {title}
       </Heading>
     </div>

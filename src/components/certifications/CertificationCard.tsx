@@ -33,7 +33,10 @@ export const CertificationCard = ({
             </Text>
           </div>
 
-          <Heading level="h3" className="text-xl mb-3 tracking-tight">
+          <Heading
+            level="h3"
+            className="text-lg md:text-xl lg:text-xl mb-3 tracking-tight"
+          >
             {certification.title[locale]}
           </Heading>
 

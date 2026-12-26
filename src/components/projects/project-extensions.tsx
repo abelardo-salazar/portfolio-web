@@ -19,7 +19,7 @@ async function CoreUiHighlightsAside({ locale }: { locale: string }) {
     <section className="p-6 rounded-2xl bg-base-content/5 border border-base-content/10 space-y-4">
       <Heading
         level="h2"
-        className="text-sm uppercase tracking-widest text-primary font-bold"
+        className="text-xs md:text-xs lg:text-xs uppercase tracking-widest text-primary font-bold"
       >
         {t("title")}
       </Heading>
