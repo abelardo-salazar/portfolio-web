@@ -8,9 +8,11 @@ import {
   Container,
   Heading,
   Text,
+  toast,
 } from "@abelardo-salazar/core-ui-design-system";
 import { ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { downloadCV } from "@/utils/download-cv";
+import { scrollToSection } from "@/utils/scroll-to-section";
 import { siteConfig } from "@/config/site";
 import { ScrollIndicator } from "../navigation/ScrollIndicator";
 
@@ -19,6 +21,7 @@ export const HeroSection = () => {
   const locale = useLocale() as "es" | "en";
   const handleCVDownload = () => {
     downloadCV(locale);
+    toast.success(t("cvDownloading"));
   };
   // isolate: without its own stacking context, the -z-10 backdrop sinks
   // behind the page's bg-base-100 wrapper and is never painted.
@@ -38,7 +41,7 @@ export const HeroSection = () => {
             >
               <span
                 aria-hidden="true"
-                className="w-2 h-2 rounded-full bg-[#2DD287]"
+                className="w-2 h-2 rounded-full bg-secondary"
               />
               {t("available")}
             </Badge>
@@ -63,7 +66,10 @@ export const HeroSection = () => {
               className="px-8"
               asChild
             >
-              <Link href="#projects">
+              <Link
+                href="#projects"
+                onClick={(e) => scrollToSection(e, "#projects")}
+              >
                 {t("projects")}
                 <ArrowRight className="w-4 h-4" />
               </Link>

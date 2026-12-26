@@ -6,7 +6,7 @@ import {
   Container,
   Heading,
   Text,
-  Input,
+  FilterBar,
   Combobox,
   type ComboboxOption,
   Button,
@@ -17,7 +17,7 @@ import {
   announce,
 } from "@abelardo-salazar/core-ui-design-system";
 import { ProjectCard } from "./ProjectCard";
-import { Search, SearchX, X } from "lucide-react";
+import { SearchX } from "lucide-react";
 import { useProjectFilters } from "@/hooks/use-project-filters";
 import { Project } from "@/types/data";
 
@@ -77,45 +77,37 @@ export const ProjectBrowser = ({ projects }: { projects: Project[] }) => {
           </Text>
         </div>
 
-        {/* items-start: the combobox grows as tags wrap; the rest stays on top.
-            Below lg the clear button wraps to its own line, so showing it
-            doesn't shrink the fields while they're in use. */}
-        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-start">
-          <div className="w-full md:flex-1 md:max-w-sm">
-            <Input
-              aria-label={t("searchLabel")}
-              placeholder={t("searchPlaceholder")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              startIcon={<Search className="w-4 h-4 opacity-50" />}
-              clearable
-              clearLabel={t("clearSearch")}
+        <FilterBar
+          searchValue={search}
+          onSearchChange={setSearch}
+          searchPlaceholder={t("searchPlaceholder")}
+          filters={
+            <Combobox
+              aria-label={t("tagsLabel")}
+              multiple
+              mode="popover"
+              size="md"
+              className="w-full md:flex-1 md:max-w-sm"
+              options={tagOptions}
+              value={activeTags}
+              onValueChange={setActiveTags}
+              placeholder={t("tagsPlaceholder")}
+              searchPlaceholder={t("tagsSearchPlaceholder")}
+              emptyLabel={t("tagsEmpty")}
+              removeLabel={(tag) => t("removeTag", { tag })}
             />
-          </div>
-
-          <Combobox
-            aria-label={t("tagsLabel")}
-            multiple
-            mode="popover"
-            size="md"
-            className="w-full md:flex-1 md:max-w-sm"
-            options={tagOptions}
-            value={activeTags}
-            onValueChange={setActiveTags}
-            placeholder={t("tagsPlaceholder")}
-            searchPlaceholder={t("tagsSearchPlaceholder")}
-            emptyLabel={t("tagsEmpty")}
-            removeLabel={(tag) => t("removeTag", { tag })}
-          />
-
-          {hasFilters && (
-            <div className="flex flex-col md:flex-row md:basis-full lg:basis-auto">
-              <Button variant="ghost" size="md" onClick={clearFilters}>
-                <X className="w-3 h-3 mr-1" /> {t("clearFilters")}
-              </Button>
-            </div>
-          )}
-        </div>
+          }
+          activeFilters={activeTags.map((tag) => ({
+            id: tag,
+            label: tag,
+            onRemove: () =>
+              setActiveTags(activeTags.filter((item) => item !== tag)),
+          }))}
+          onClearAll={hasFilters ? clearFilters : undefined}
+          clearLabel={t("clearFilters")}
+          resultCount={resultCount}
+          resultCountLabel={(count) => t("resultsCount", { count })}
+        />
 
         <h2 className="sr-only">{t("resultsCount", { count: resultCount })}</h2>
 

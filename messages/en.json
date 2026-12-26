@@ -22,6 +22,7 @@
     "description": "Frontend Developer working in React, Next.js, and TypeScript. Creator of Core UI, a versioned, accessible design system.",
     "projects": "See Projects",
     "cv": "Download CV",
+    "cvDownloading": "Downloading CV...",
     "contact": "Go to contact",
     "scrollToNext": "Scroll to next section"
   },

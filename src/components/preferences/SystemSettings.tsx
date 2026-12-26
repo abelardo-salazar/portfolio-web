@@ -42,7 +42,7 @@ export const SystemSettings = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="w-4 h-4" /> Github
+              <Github className="w-4 h-4" /> GitHub
             </a>
           </Button>
           <Button variant="ghost" className="justify-start gap-3" asChild>
