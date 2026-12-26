@@ -64,6 +64,7 @@ export const Navbar = () => {
               href={link.href}
               pathname={pathname}
               locale={locale}
+              type={link.type}
             >
               {t(link.labelKey)}
             </NavLink>

@@ -10,7 +10,7 @@ Sitio web personal y portafolio profesional de **Abelardo Salazar** (`Frontend D
 ## Stack real
 
 - **Framework:** Next.js `16.4.6` (App Router, `src/app/`) + React `19.2.3` + TypeScript `5`
-- **Estilos y Design System:** Tailwind CSS `4` (`@tailwindcss/postcss`) + `@abelardo-salazar/core-ui-design-system` (`^0.14.0`, importado en `src/app/globals.css`)
+- **Estilos y Design System:** Tailwind CSS `4` (`@tailwindcss/postcss`) + `@abelardo-salazar/core-ui-design-system` (`^0.20.0`, importado en `src/app/globals.css`)
 - **Tipografía:** `Ubuntu` (pesos `300`, `400`, `500`, `700`) vía `next/font/google` asignada a `--font-sans` en `src/app/[locale]/layout.tsx`
 - **Internacionalización:** `next-intl` (`^4.8.2`), mensajes en `messages/es.json` y `messages/en.json`, routing en `src/i18n/routing.ts` y redirección raíz en `src/proxy.ts`
 - **CMS y Contenido:** Sanity (`sanity` `^4.22.0`, `next-sanity` `^11.6.12`, `@sanity/client`, `@sanity/image-url`) + fuente local en `content/` (`singletons/` y `collections/`) sincronizable con `npm run sync`
@@ -63,15 +63,14 @@ npm run report:lighthouse           # Reporte PDF completo local (.lighthouse-re
 ## Dependencias con marca y Design System
 
 - **Marca:** `../../00-brand-core/BRAND.md` (v2 aprobada el 16/11/2026).
-- **Design System:** `../core-ui-design-system/` (`@abelardo-salazar/core-ui-design-system` `^0.14.0`).
+- **Design System:** `../core-ui-design-system/` (`@abelardo-salazar/core-ui-design-system` `^0.20.0`).
 
 ## Estado actual y observaciones frente a `BRAND.md`
 
 El código de la aplicación funciona y no se ha modificado en esta migración. Se detectaron las siguientes desalineaciones respecto a `00-brand-core/BRAND.md` para atender al retomar el proyecto:
 
 1. **Rol unificado ("Frontend Developer" sin nivel):**
-   - `messages/en.json` (líneas 20, 83, 84, 92) y `messages/es.json` (líneas 20, 83, 84, 92) aún dicen `"Junior Frontend Developer"`.
-   - `content/singletons/profile.md` (líneas 9 y 15) también menciona `"Junior Frontend Developer"`.
+   - Resuelto: `messages/en.json`, `messages/es.json` y `content/singletons/profile.md` ya utilizan `"Frontend Developer"`.
 2. **Sistema de logos (`public/logo-light.png`, `public/logo-dark.png`, `src/app/favicon.ico`):**
    - Pendiente verificar visualmente que los assets actuales correspondan al rediseño 2026 (Navy dominante + destello Mint/Lime, tipografía Ubuntu, descriptor `Frontend Developer`) y evaluar uso de variantes (`color`, `color-dark`, `color-navy`).
 3. **Tokens de color y tipografía:**

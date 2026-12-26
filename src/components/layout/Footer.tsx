@@ -1,14 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
-import {
-  Container,
-  Text,
-  Button,
-} from "@abelardo-salazar/core-ui-design-system";
+import { Container, Text } from "@abelardo-salazar/core-ui-design-system";
 import { siteConfig } from "@/config/site";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { SocialLinks } from "../ui/SocialLinks";
 
 export const Footer = () => {
   const t = useTranslations();
@@ -31,54 +26,12 @@ export const Footer = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            shape="pill"
-            className="hover:text-primary"
-          >
-            <Link
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            shape="pill"
-            className="hover:text-primary"
-          >
-            <Link
-              href={siteConfig.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </Link>
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            asChild
-            shape="pill"
-            className="hover:text-primary"
-          >
-            <Link
-              href={`/${locale}#contact`}
-              aria-label={t("Footer.contactForm")}
-            >
-              <Mail className="w-5 h-5" />
-            </Link>
-          </Button>
+          <SocialLinks
+            size="md"
+            contactHref={`/${locale}#contact`}
+            contactLabel={t("Footer.contactForm")}
+            buttonClassName="hover:text-primary"
+          />
         </div>
       </Container>
     </footer>

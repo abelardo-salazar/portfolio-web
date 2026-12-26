@@ -17,9 +17,14 @@ import {
 } from "@/components/projects/ProjectDetails";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectLighthouse } from "@/components/projects/ProjectLighthouse";
-import { CoreUiShowcase } from "@/components/projects/CoreUiShowcase";
+import { getProjectExtension } from "@/components/projects/project-extensions";
 import { ContactSection } from "@/components/HomeSections/ContactSection";
-import { getProjects, getProjectBySlug } from "@/sanity/lib/api";
+import { siteConfig } from "@/config/site";
+import {
+  getProjects,
+  getProjectBySlug,
+  getProjectNavItems,
+} from "@/sanity/lib/api";
 import { renderInlineCode, stripInlineCode } from "@/utils/inline-code";
 
 interface ProjectPageProps {
@@ -42,10 +47,27 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   const project = await getProjectBySlug(slug);
   if (!project) return {};
   const t = await getTranslations({ locale, namespace: "Projects" });
+  const l = locale as "es" | "en";
+  const title = `${project.title[l]} | ${t("title")}`;
+  const description = stripInlineCode(project.description[l]);
+  const baseUrl = siteConfig.url;
 
   return {
-    title: `${project.title[locale as "es" | "en"]} | ${t("title")}`,
-    description: stripInlineCode(project.description[locale as "es" | "en"]),
+    title,
+    description,
+    alternates: {
+      canonical: `${baseUrl}/${locale}/projects/${slug}`,
+      languages: {
+        "es-VE": `${baseUrl}/es/projects/${slug}`,
+        "en-US": `${baseUrl}/en/projects/${slug}`,
+      },
+    },
+    openGraph: {
+      url: `${baseUrl}/${locale}/projects/${slug}`,
+      title,
+      description,
+      images: project.images?.[0] ? [{ url: project.images[0] }] : undefined,
+    },
   };
 }
 
@@ -54,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   setRequestLocale(locale);
   const [project, allProjects] = await Promise.all([
     getProjectBySlug(slug),
-    getProjects(),
+    getProjectNavItems(),
   ]);
   const t = await getTranslations({ locale, namespace: "Projects" });
 
@@ -68,7 +90,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       ? allProjects[currentIndex + 1]
       : null;
 
-  const isCoreUi = project.slug === "core-ui-design-system";
+  const extension = getProjectExtension(project.slug);
+  const featuresBelowOverview = Boolean(extension?.featuresBelowOverview);
 
   return (
     <div className="min-h-screen pt-32 pb-20">
@@ -128,7 +151,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
           <div className="md:col-span-2 space-y-8">
             <section>
-              <Heading level="h3" className="mb-4 text-xl tracking-tight">
+              <Heading level="h2" className="mb-4 text-xl tracking-tight">
                 {t("overview")}
               </Heading>
               <Text size="lg" className="leading-relaxed text-base-content/85">
@@ -136,9 +159,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </Text>
             </section>
 
-            {isCoreUi && <CoreUiShowcase />}
+            {extension?.renderMain?.()}
 
-            {!isCoreUi && project.features && (
+            {!featuresBelowOverview && project.features && (
               <ProjectFeatures
                 title={t("keyFeatures")}
                 items={project.features[l]}
@@ -149,7 +172,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <aside className="space-y-6 md:sticky md:top-28 md:self-start">
             <div className="p-6 rounded-2xl bg-base-content/5 border border-base-content/10">
               <Heading
-                level="h4"
+                level="h2"
                 className="text-sm uppercase tracking-widest text-primary font-bold mb-4"
               >
                 {t("technologies")}
@@ -175,52 +198,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               />
             )}
 
-            {isCoreUi && (
-              <section className="p-6 rounded-2xl bg-base-content/5 border border-base-content/10 space-y-4">
-                <Heading
-                  level="h4"
-                  className="text-sm uppercase tracking-widest text-primary font-bold"
-                >
-                  {t("coreUiHighlights.title")}
-                </Heading>
-                <dl className="space-y-3 text-sm">
-                  <div>
-                    <dt className="text-xs text-base-content/70">
-                      {t("coreUiHighlights.bundleLabel")}
-                    </dt>
-                    <dd className="font-mono font-bold text-base-content">
-                      {t("coreUiHighlights.bundleValue")}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-base-content/70">
-                      {t("coreUiHighlights.packagingLabel")}
-                    </dt>
-                    <dd className="font-mono font-medium text-base-content">
-                      {t("coreUiHighlights.packagingValue")}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-base-content/70">
-                      {t("coreUiHighlights.primitivesLabel")}
-                    </dt>
-                    <dd className="font-medium text-base-content">
-                      {t("coreUiHighlights.primitivesValue")}
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-            )}
+            {await extension?.renderAside?.(locale)}
           </aside>
         </div>
 
-        {(isCoreUi && project.features) || project.challenges ? (
+        {(featuresBelowOverview && project.features) || project.challenges ? (
           <div className="mt-12 space-y-10">
-            {isCoreUi && project.features && (
+            {featuresBelowOverview && project.features && (
               <ProjectFeatures
                 title={t("keyFeatures")}
                 items={project.features[l]}
-                columns={3}
+                columns={extension?.featureColumns ?? 2}
               />
             )}
 

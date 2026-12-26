@@ -16,6 +16,11 @@
   "About": {
     "title": "Sobre mí"
   },
+  "ErrorBoundary": {
+    "title": "Algo salió mal",
+    "description": "No pudimos cargar esta página en este momento. Intenta nuevamente.",
+    "retry": "Reintentar"
+  },
   "Hero": {
     "available": "Disponible para roles frontend remotos",
     "title": "Construyo el tooling del que parten los equipos",

@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { getContactRecipient } from "@/config/contact.server";
+import { checkRateLimit } from "@/utils/rate-limit";
 
 // name/message come from the public form and are interpolated straight into
 // the HTML of the email sent to CONTACT_EMAIL - without this, a sender could
@@ -14,6 +16,15 @@ const escapeHtml = (value: string) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+
+const getClientIp = async (): Promise<string> => {
+  const headerStore = await headers();
+  const forwarded = headerStore.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0].trim() || "unknown";
+  }
+  return headerStore.get("x-real-ip")?.trim() || "unknown";
+};
 
 export async function sendContactAction(data: ContactFormData) {
   const validatedFields = contactSchema.safeParse(data);
@@ -37,20 +48,33 @@ export async function sendContactAction(data: ContactFormData) {
     return { success: true };
   }
 
+  const clientIp = await getClientIp();
+  if (!checkRateLimit(clientIp)) {
+    return {
+      success: false,
+      error: "Too many requests. Please try again later.",
+    };
+  }
+
   const recipient = getContactRecipient();
   if (!recipient) {
     console.error("Contact form: CONTACT_EMAIL is not set, cannot send.");
     return { success: false, error: "Internal server error." };
   }
 
+  const fromAddress =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    "Portfolio Contact <onboarding@resend.dev>";
+  const safeSubjectName = name.replace(/[\r\n]+/g, " ").trim();
+
   try {
     // Created per call: the constructor throws without an API key, and at
     // module scope that breaks page loads and builds, not just sending.
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: fromAddress,
       to: [recipient],
-      subject: `Nuevo mensaje de contacto de ${name}`,
+      subject: `Nuevo mensaje de contacto de ${safeSubjectName}`,
       replyTo: email,
       html: `
         <div style="font-family: Ubuntu, sans-serif; padding: 20px; color: #282524;">
