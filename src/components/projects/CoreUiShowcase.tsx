@@ -25,7 +25,7 @@ export const CoreUiShowcase = () => {
   return (
     <section className="space-y-4">
       <div>
-        <Heading level="h3" className="text-2xl font-bold tracking-tight">
+        <Heading level="h2" className="text-2xl font-bold tracking-tight">
           {t("title")}
         </Heading>
         <Text size="sm" className="text-base-content/75 mt-1">

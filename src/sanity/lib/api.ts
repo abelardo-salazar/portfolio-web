@@ -1,5 +1,11 @@
 import { client } from "./client";
-import { experiencesQuery, projectBySlugQuery, projectsQuery } from "./queries";
+import {
+  experiencesQuery,
+  featuredProjectsQuery,
+  projectBySlugQuery,
+  projectNavQuery,
+  projectsQuery,
+} from "./queries";
 import { groq } from "next-sanity";
 import {
   Project,
@@ -8,6 +14,11 @@ import {
   ProfileData,
   CertificationData,
 } from "@/types/data";
+
+export interface ProjectNavItem {
+  slug: string;
+  title: { es: string; en: string };
+}
 
 export const getExperiences = async (): Promise<Experience[]> => {
   return await client.fetch(
@@ -22,8 +33,19 @@ export const getProjects = async (): Promise<Project[]> => {
 };
 
 export const getFeaturedProjects = async (): Promise<Project[]> => {
-  const projects = await getProjects();
-  return projects.filter((project) => project.featured);
+  return await client.fetch(
+    featuredProjectsQuery,
+    {},
+    { next: { tags: ["project"] } },
+  );
+};
+
+export const getProjectNavItems = async (): Promise<ProjectNavItem[]> => {
+  return await client.fetch(
+    projectNavQuery,
+    {},
+    { next: { tags: ["project"] } },
+  );
 };
 
 export const getProjectBySlug = async (

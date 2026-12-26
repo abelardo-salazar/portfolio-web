@@ -1,4 +1,5 @@
 import { ProjectBrowser } from "@/components/projects/ProjectBrowser";
+import { siteConfig } from "@/config/site";
 import { getProjects } from "@/sanity/lib/api";
 import { getTranslations } from "next-intl/server";
 
@@ -9,10 +10,21 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Projects" });
+  const baseUrl = siteConfig.url;
 
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
+    alternates: {
+      canonical: `${baseUrl}/${locale}/projects`,
+      languages: {
+        "es-VE": `${baseUrl}/es/projects`,
+        "en-US": `${baseUrl}/en/projects`,
+      },
+    },
+    openGraph: {
+      url: `${baseUrl}/${locale}/projects`,
+    },
   };
 }
 

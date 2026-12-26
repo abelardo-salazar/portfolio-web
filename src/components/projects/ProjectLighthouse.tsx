@@ -33,7 +33,7 @@ export async function ProjectLighthouse({
   return (
     <section className="p-6 rounded-2xl bg-base-content/5 border border-base-content/10">
       <Heading
-        level="h4"
+        level="h2"
         className="text-sm uppercase tracking-widest text-primary font-bold mb-4"
       >
         {t("title")}

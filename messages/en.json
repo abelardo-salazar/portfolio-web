@@ -16,6 +16,11 @@
   "About": {
     "title": "About Me"
   },
+  "ErrorBoundary": {
+    "title": "Something went wrong",
+    "description": "We couldn't load this page right now. Please try again.",
+    "retry": "Try again"
+  },
   "Hero": {
     "available": "Open to remote frontend roles",
     "title": "I build the tooling teams start from",

@@ -16,6 +16,8 @@ export const ExperienceSection = ({
   const t = useTranslations("Experience");
   const locale = useLocale() as "es" | "en";
 
+  if (!experiences || experiences.length === 0) return null;
+
   return (
     <section
       id="experience"

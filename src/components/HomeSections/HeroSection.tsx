@@ -10,11 +10,11 @@ import {
   Text,
   toast,
 } from "@abelardo-salazar/core-ui-design-system";
-import { ArrowRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { downloadCV } from "@/utils/download-cv";
 import { scrollToSection } from "@/utils/scroll-to-section";
-import { siteConfig } from "@/config/site";
 import { ScrollIndicator } from "../navigation/ScrollIndicator";
+import { SocialLinks } from "../ui/SocialLinks";
 
 export const HeroSection = () => {
   const t = useTranslations("Hero");
@@ -88,31 +88,11 @@ export const HeroSection = () => {
           </div>
 
           <div className="flex justify-center items-center gap-2 pt-2">
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <Link href={`/${locale}#contact`} aria-label={t("contact")}>
-                <Mail className="w-5 h-5" />
-              </Link>
-            </Button>
+            <SocialLinks
+              size="md"
+              contactHref={`/${locale}#contact`}
+              contactLabel={t("contact")}
+            />
           </div>
         </div>
       </Container>

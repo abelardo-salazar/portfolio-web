@@ -16,10 +16,10 @@ import {
   CopyButton,
   toast,
 } from "@abelardo-salazar/core-ui-design-system";
-import { Github, Linkedin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { sendContactAction } from "@/utils/send-contact";
+import { SocialLinks } from "../ui/SocialLinks";
 
 interface ContactSectionProps {
   compact?: boolean;
@@ -89,26 +89,7 @@ export const ContactSection = ({
               onCopy={() => toast.success(t("emailCopied"))}
               onCopyError={() => toast.error(t("emailCopyError"))}
             />
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" shape="pill" asChild>
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-            </Button>
+            <SocialLinks size="sm" />
           </div>
         </div>
       </div>

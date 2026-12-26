@@ -16,6 +16,8 @@ export const ProjectSection = ({ projects }: { projects: Project[] }) => {
   const t = useTranslations("Projects.home");
   const locale = useLocale() as "es" | "en";
   const featured = projects.filter((project) => project.featured);
+  if (featured.length === 0) return null;
+
   const gridCols =
     featured.length <= 2
       ? "grid-cols-1 md:grid-cols-2"

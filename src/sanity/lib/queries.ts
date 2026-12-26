@@ -19,6 +19,13 @@ export const projectProjection = groq`{
 
 export const projectsQuery = groq`*[_type == "project"] | order(startDate desc, year desc) ${projectProjection}`;
 
+export const featuredProjectsQuery = groq`*[_type == "project" && featured == true] | order(startDate desc, year desc) ${projectProjection}`;
+
+export const projectNavQuery = groq`*[_type == "project"] | order(startDate desc, year desc) {
+  "slug": slug.current,
+  title
+}`;
+
 export const projectBySlugQuery = groq`*[_type == "project" && slug.current == $slug][0] ${projectProjection}`;
 
 export const experiencesQuery = groq`*[_type == "experience"] | order(current desc, startDate desc) {
