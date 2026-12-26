@@ -11,34 +11,76 @@
 // Text is Spanish on purpose: this is a dev tool, not site UI (no next-intl).
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { getChromePath } from "chrome-launcher";
 import { knownExceptions, scopes } from "../lighthouse/blocking.mjs";
-import { groupDefinitions, OUTPUT_DIRS, REPO_ROOT } from "./lighthouse-groups.mjs";
+import {
+  groupDefinitions,
+  OUTPUT_DIRS,
+  REPO_ROOT,
+} from "./lighthouse-groups.mjs";
 
 const args = process.argv.slice(2);
-const IN_DIR = path.resolve(args.find((a) => a.startsWith("--in="))?.slice(5) ?? path.join(REPO_ROOT, OUTPUT_DIRS.ci));
-const OUT = path.resolve(args.find((a) => a.startsWith("--out="))?.slice(6) ?? path.join(IN_DIR, "lighthouse-report.pdf"));
+const IN_DIR = path.resolve(
+  args.find((a) => a.startsWith("--in="))?.slice(5) ??
+    path.join(REPO_ROOT, OUTPUT_DIRS.ci),
+);
+const OUT = path.resolve(
+  args.find((a) => a.startsWith("--out="))?.slice(6) ??
+    path.join(IN_DIR, "lighthouse-report.pdf"),
+);
 // Validated before anything is written: OUT is deleted below.
-if (path.extname(OUT).toLowerCase() !== ".pdf") throw new Error(`--out must be a .pdf file: ${OUT}`);
+if (path.extname(OUT).toLowerCase() !== ".pdf")
+  throw new Error(`--out must be a .pdf file: ${OUT}`);
 
 const CATEGORIES = {
-  performance: { label: "Rendimiento", help: "Qué tan rápido carga y responde la página." },
-  accessibility: { label: "Accesibilidad", help: "Si la página se puede usar con lector de pantalla, teclado, buen contraste, etc." },
-  "best-practices": { label: "Buenas prácticas", help: "Seguridad, errores en consola y uso correcto de APIs del navegador." },
-  seo: { label: "SEO", help: "Si los buscadores pueden indexar y entender la página." },
+  performance: {
+    label: "Rendimiento",
+    help: "Qué tan rápido carga y responde la página.",
+  },
+  accessibility: {
+    label: "Accesibilidad",
+    help: "Si la página se puede usar con lector de pantalla, teclado, buen contraste, etc.",
+  },
+  "best-practices": {
+    label: "Buenas prácticas",
+    help: "Seguridad, errores en consola y uso correcto de APIs del navegador.",
+  },
+  seo: {
+    label: "SEO",
+    help: "Si los buscadores pueden indexar y entender la página.",
+  },
 };
 const CATEGORY_ORDER = Object.keys(CATEGORIES);
 
 // Keys match what scripts/lighthouse.mjs extracts into row.metrics.
 const METRICS = [
   ["fcp", "FCP", "First Contentful Paint: cuándo aparece el primer contenido."],
-  ["lcp", "LCP", "Largest Contentful Paint: cuándo aparece el elemento principal."],
-  ["tbt", "TBT", "Total Blocking Time: cuánto tiempo la página no responde a la interacción mientras carga."],
-  ["cls", "CLS", "Cumulative Layout Shift: cuánto se mueve el contenido mientras carga."],
+  [
+    "lcp",
+    "LCP",
+    "Largest Contentful Paint: cuándo aparece el elemento principal.",
+  ],
+  [
+    "tbt",
+    "TBT",
+    "Total Blocking Time: cuánto tiempo la página no responde a la interacción mientras carga.",
+  ],
+  [
+    "cls",
+    "CLS",
+    "Cumulative Layout Shift: cuánto se mueve el contenido mientras carga.",
+  ],
   ["si", "Speed Index", "Qué tan rápido se ve el contenido completo."],
 ];
 
@@ -54,31 +96,49 @@ const summaryFile = path.join(IN_DIR, "summary.json");
 if (existsSync(summaryFile)) {
   try {
     const summary = JSON.parse(readFileSync(summaryFile, "utf8"));
-    sources.push({ file: path.relative(REPO_ROOT, summaryFile), meta: summary.meta ?? {} });
-    for (const result of summary.results ?? []) resultsByGroup.set(result.group.name, result);
+    sources.push({
+      file: path.relative(REPO_ROOT, summaryFile),
+      meta: summary.meta ?? {},
+    });
+    for (const result of summary.results ?? [])
+      resultsByGroup.set(result.group.name, result);
   } catch (err) {
-    notes.push(`No se pudo leer ${path.relative(REPO_ROOT, summaryFile)}: ${err.message}`);
+    notes.push(
+      `No se pudo leer ${path.relative(REPO_ROOT, summaryFile)}: ${err.message}`,
+    );
   }
 }
 
 // Group metadata comes from the definitions, so missing groups still show up.
 const definitions = groupDefinitions();
-const executedAnywhere = new Set(sources.flatMap((s) => s.meta.executedGroups ?? []));
+const executedAnywhere = new Set(
+  sources.flatMap((s) => s.meta.executedGroups ?? []),
+);
 
 // --- Formatting helpers ---------------------------------------------------
 
 const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 // Lighthouse titles use Markdown backticks for code.
 const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
-const band = (score) => (score >= 90 ? "pass" : score >= 50 ? "average" : "fail");
+const band = (score) =>
+  score >= 90 ? "pass" : score >= 50 ? "average" : "fail";
 const SHAPE = { pass: "●", average: "■", fail: "▲" };
 
 const fmtDate = (iso) =>
   iso
-    ? new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso)) +
-      " UTC"
+    ? new Intl.DateTimeFormat("es-ES", {
+        dateStyle: "long",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }).format(new Date(iso)) + " UTC"
     : "desconocida";
 
 const shortSha = (sha) => (sha ? sha.slice(0, 7) : "desconocido");
@@ -102,10 +162,13 @@ const isKnownException = (def, pagePath, auditId) =>
       e.kind === "off" &&
       e.audit === auditId &&
       (!e.theme || e.theme === def.colorScheme) &&
-      e.scopes.some((scope) => new RegExp(scopes[scope].pattern).test(pagePath)),
+      e.scopes.some((scope) =>
+        new RegExp(scopes[scope].pattern).test(pagePath),
+      ),
   );
 
-const runsText = (g) => (g.runs > 1 ? `mediana de ${g.runs} corridas` : "1 corrida");
+const runsText = (g) =>
+  g.runs > 1 ? `mediana de ${g.runs} corridas` : "1 corrida";
 
 function groupStatus(name) {
   const r = resultsByGroup.get(name);
@@ -117,14 +180,29 @@ function groupStatus(name) {
         : "No se ejecutó en esta corrida (--only).";
     return { key: "missing", label: "No disponible", reason };
   }
-  if (r.failed === "collect") return { key: "fail", label: "Falló la medición", reason: "Lighthouse no pudo medir las páginas." };
+  if (r.failed === "collect")
+    return {
+      key: "fail",
+      label: "Falló la medición",
+      reason: "Lighthouse no pudo medir las páginas.",
+    };
   if (r.failed === "assert") {
-    const errors = (r.assertions ?? []).filter((a) => a.level === "error").length;
-    return { key: "fail", label: "No pasa", reason: `${errors} comprobación(es) por debajo del mínimo.` };
+    const errors = (r.assertions ?? []).filter(
+      (a) => a.level === "error",
+    ).length;
+    return {
+      key: "fail",
+      label: "No pasa",
+      reason: `${errors} comprobación(es) por debajo del mínimo.`,
+    };
   }
   const warns = (r.assertions ?? []).filter((a) => a.level === "warn").length;
   return warns
-    ? { key: "warn", label: "Pasa con avisos", reason: `${warns} aviso(s): no bloquean.` }
+    ? {
+        key: "warn",
+        label: "Pasa con avisos",
+        reason: `${warns} aviso(s): no bloquean.`,
+      }
     : { key: "pass", label: "Pasa", reason: "" };
 }
 
@@ -135,7 +213,9 @@ function header() {
   const m = metas[0] ?? {};
   const baseUrls = [...new Set(metas.map((x) => x.baseUrl).filter(Boolean))];
   const local = baseUrls.length > 0 && baseUrls.every(isLocalhost);
-  const env = [...resultsByGroup.values()].find((r) => r.environment)?.environment;
+  const env = [...resultsByGroup.values()].find(
+    (r) => r.environment,
+  )?.environment;
   const chrome = env?.userAgent?.match(/Chrome\/([\d.]+)/)?.[1];
 
   const commitText = m.commit
@@ -143,7 +223,10 @@ function header() {
     : "desconocido";
 
   // Missing when scripts/lighthouse.mjs ran on its own, as in CI.
-  const BUILD_MODES = { fresh: "nuevo", reused: "reutilizado (<code>--no-build</code>)" };
+  const BUILD_MODES = {
+    fresh: "nuevo",
+    reused: "reutilizado (<code>--no-build</code>)",
+  };
   const buildText = BUILD_MODES[m.build?.mode]
     ? `${BUILD_MODES[m.build.mode]}, compilado el ${fmtDate(m.build.builtAt)}`
     : "desconocido";
@@ -189,7 +272,10 @@ const scoreCell = (score, text, extra = "") =>
     ? `<td class="score na">${esc(text ?? "—")}</td>`
     : `<td class="score ${band(score)}">${SHAPE[band(score)]} ${esc(text ?? score)}${extra}</td>`;
 
-const countsText = (n) => (n ? `<span class="counts">${n.passed} ✓ · ${n.failed} ✗ · ${n.notApplicable} n/a</span>` : "");
+const countsText = (n) =>
+  n
+    ? `<span class="counts">${n.passed} ✓ · ${n.failed} ✗ · ${n.notApplicable} n/a</span>`
+    : "";
 
 function metricsTable(rows) {
   const withMetrics = rows.filter((row) => row.metrics);
@@ -199,7 +285,10 @@ function metricsTable(rows) {
       (row) =>
         `<tr><td class="path">${esc(row.path)}</td>${METRICS.map(([key]) => {
           const m = row.metrics[key];
-          return scoreCell(m?.score == null ? null : Math.round(m.score * 100), m?.display);
+          return scoreCell(
+            m?.score == null ? null : Math.round(m.score * 100),
+            m?.display,
+          );
         }).join("")}</tr>`,
     )
     .join("");
@@ -213,7 +302,9 @@ function metricsTable(rows) {
 function groupTable(def) {
   const status = groupStatus(def.name);
   const r = resultsByGroup.get(def.name);
-  const cats = CATEGORY_ORDER.filter((c) => def.settings.onlyCategories.includes(c));
+  const cats = CATEGORY_ORDER.filter((c) =>
+    def.settings.onlyCategories.includes(c),
+  );
   const caption = `${device(def)}, ${theme(def)}, ${runsText(def)}`;
   const head = `
     <div class="group-head">
@@ -226,7 +317,9 @@ function groupTable(def) {
     .map(
       (row) =>
         `<tr><td class="path">${esc(row.path)}</td>${cats
-          .map((c) => scoreCell(row.scores[c], undefined, countsText(row.counts?.[c])))
+          .map((c) =>
+            scoreCell(row.scores[c], undefined, countsText(row.counts?.[c])),
+          )
           .join("")}</tr>`,
     )
     .join("");
@@ -262,7 +355,9 @@ function details() {
     .filter((d) => resultsByGroup.get(d.name)?.rows?.length)
     .map((def) => {
       const r = resultsByGroup.get(def.name);
-      const failedAssertions = (r.assertions ?? []).filter((a) => a.level === "error" || a.level === "warn");
+      const failedAssertions = (r.assertions ?? []).filter(
+        (a) => a.level === "error" || a.level === "warn",
+      );
       const perPage = r.rows
         .filter((row) => (row.audits ?? row.failing ?? []).length)
         .map((row) => {
@@ -423,12 +518,16 @@ try {
     { encoding: "utf8", timeout: 60_000 },
   );
   if (res.status !== 0 || !existsSync(OUT)) {
-    throw new Error(`Chrome failed to print the PDF (status ${res.status}): ${res.stderr || res.error}`);
+    throw new Error(
+      `Chrome failed to print the PDF (status ${res.status}): ${res.stderr || res.error}`,
+    );
   }
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
 
-const missing = definitions.filter((d) => !resultsByGroup.has(d.name)).map((d) => d.name);
+const missing = definitions
+  .filter((d) => !resultsByGroup.has(d.name))
+  .map((d) => d.name);
 console.log(`PDF: ${OUT}`);
 if (missing.length) console.log(`Groups not available: ${missing.join(", ")}`);

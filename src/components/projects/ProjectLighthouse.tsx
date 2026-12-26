@@ -2,7 +2,12 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Heading, ProgressRing } from "@abelardo-salazar/core-ui-design-system";
 import type { ProjectLighthouseData } from "@/types/data";
 
-const CATEGORIES = ["performance", "accessibility", "bestPractices", "seo"] as const;
+const CATEGORIES = [
+  "performance",
+  "accessibility",
+  "bestPractices",
+  "seo",
+] as const;
 
 // Lighthouse's own score bands.
 const variantFor = (score: number) =>
@@ -13,7 +18,10 @@ interface ProjectLighthouseProps {
   locale: string;
 }
 
-export async function ProjectLighthouse({ lighthouse, locale }: ProjectLighthouseProps) {
+export async function ProjectLighthouse({
+  lighthouse,
+  locale,
+}: ProjectLighthouseProps) {
   const t = await getTranslations({ locale, namespace: "Projects.lighthouse" });
   const format = await getFormatter({ locale });
   // UTC midnight formatted in UTC: the stored day, whatever the server's zone.
@@ -35,7 +43,10 @@ export async function ProjectLighthouse({ lighthouse, locale }: ProjectLighthous
           const score = lighthouse.scores[category];
           const label = t(`categories.${category}`);
           return (
-            <li key={category} className="flex flex-col items-center gap-2 text-center">
+            <li
+              key={category}
+              className="flex flex-col items-center gap-2 text-center"
+            >
               <div className="relative">
                 {/* The ring carries name and value (aria-label, aria-valuenow);
                     the visible number and caption would only repeat them. */}
@@ -52,7 +63,10 @@ export async function ProjectLighthouse({ lighthouse, locale }: ProjectLighthous
                   {score}
                 </span>
               </div>
-              <span aria-hidden="true" className="text-xs font-medium text-base-content">
+              <span
+                aria-hidden="true"
+                className="text-xs font-medium text-base-content"
+              >
                 {label}
               </span>
             </li>

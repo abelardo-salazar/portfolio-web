@@ -31,9 +31,15 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run format:check
+
       - run: npm run lint
 
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
+
+      - run: npm run test
+
+      - run: npm run a11y
 
       - run: npm run build
 

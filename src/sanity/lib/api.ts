@@ -1,9 +1,5 @@
 import { client } from "./client";
-import {
-  experiencesQuery,
-  projectBySlugQuery,
-  projectsQuery,
-} from "./queries";
+import { experiencesQuery, projectBySlugQuery, projectsQuery } from "./queries";
 import { groq } from "next-sanity";
 import {
   Project,

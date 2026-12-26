@@ -16,7 +16,9 @@ async function waitForServer() {
       await sleep(1000);
     }
   }
-  throw new Error(`Server at ${BASE_URL} not ready after ${READY_TIMEOUT_MS}ms`);
+  throw new Error(
+    `Server at ${BASE_URL} not ready after ${READY_TIMEOUT_MS}ms`,
+  );
 }
 
 let failures = 0;
@@ -25,7 +27,9 @@ async function expectStatus(path, expected) {
   const res = await fetch(`${BASE_URL}${path}`, { redirect: "manual" });
   const ok = res.status === expected;
   if (!ok) failures++;
-  console.log(`${ok ? "PASS" : "FAIL"} ${path} -> ${res.status} (expected ${expected})`);
+  console.log(
+    `${ok ? "PASS" : "FAIL"} ${path} -> ${res.status} (expected ${expected})`,
+  );
   return res;
 }
 
@@ -37,7 +41,9 @@ async function expectRedirect(path, pathnamePattern) {
   const ok =
     res.status >= 300 && res.status < 400 && pathnamePattern.test(target ?? "");
   if (!ok) failures++;
-  console.log(`${ok ? "PASS" : "FAIL"} ${path} -> ${res.status} ${location ?? "(no location)"} (expected 3xx to ${pathnamePattern})`);
+  console.log(
+    `${ok ? "PASS" : "FAIL"} ${path} -> ${res.status} ${location ?? "(no location)"} (expected 3xx to ${pathnamePattern})`,
+  );
 }
 
 await waitForServer();
@@ -51,7 +57,9 @@ await expectStatus("/en", 200);
 await expectStatus("/en/projects", 200);
 
 const projectsRes = await expectStatus("/es/projects", 200);
-const slug = (await projectsRes.text()).match(/href="\/es\/projects\/([^"/?#]+)"/)?.[1];
+const slug = (await projectsRes.text()).match(
+  /href="\/es\/projects\/([^"/?#]+)"/,
+)?.[1];
 if (slug) {
   await expectStatus(`/es/projects/${slug}`, 200);
 } else {

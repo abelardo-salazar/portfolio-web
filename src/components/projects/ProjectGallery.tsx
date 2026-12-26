@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import FsLightbox from "fslightbox-react";
+import dynamic from "next/dynamic";
 import { Expand } from "lucide-react";
+
+const FsLightbox = dynamic(() => import("fslightbox-react"), { ssr: false });
 
 // Buttons default to inline-block; the image and overlay are absolutely
 // positioned, so only display and padding need resetting.
@@ -21,6 +23,7 @@ interface ProjectGalleryProps {
 export const ProjectGallery = ({ images, title }: ProjectGalleryProps) => {
   const t = useTranslations("Projects.gallery");
   const [toggler, setToggler] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [productIndex, setProductIndex] = useState(0);
   // FsLightbox drops focus on <body> when it closes; return it to the opener.
   const openerRef = useRef<HTMLButtonElement | null>(null);
@@ -28,7 +31,8 @@ export const ProjectGallery = ({ images, title }: ProjectGalleryProps) => {
   const openLightboxOnIndex = (index: number, opener: HTMLButtonElement) => {
     openerRef.current = opener;
     setProductIndex(index);
-    setToggler(!toggler);
+    setHasOpened(true);
+    setToggler((prev) => !prev);
   };
 
   if (!images || images.length === 0) return null;
@@ -79,13 +83,15 @@ export const ProjectGallery = ({ images, title }: ProjectGalleryProps) => {
         </div>
       )}
 
-      <FsLightbox
-        toggler={toggler}
-        sources={images}
-        sourceIndex={productIndex}
-        type="image"
-        onClose={() => openerRef.current?.focus()}
-      />
+      {hasOpened && (
+        <FsLightbox
+          toggler={toggler}
+          sources={images}
+          sourceIndex={productIndex}
+          type="image"
+          onClose={() => openerRef.current?.focus()}
+        />
+      )}
     </div>
   );
 };

@@ -1,0 +1,10 @@
+.next
+out
+build
+node_modules
+package-lock.json
+tsconfig.tsbuildinfo
+.lighthouse-report
+.lighthouseci
+coverage
+*.md

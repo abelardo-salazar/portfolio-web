@@ -56,10 +56,9 @@ async function resolveProjectImages(doc) {
     }
     doc.images = resolved;
   } else if (doc.images === undefined) {
-    const existingImages = await client.fetch(
-      `*[_id == $id][0].images`,
-      { id: doc._id },
-    );
+    const existingImages = await client.fetch(`*[_id == $id][0].images`, {
+      id: doc._id,
+    });
     if (Array.isArray(existingImages) && existingImages.length > 0) {
       doc.images = existingImages;
     }
@@ -109,50 +108,74 @@ const normalizeDates = (doc) => {
 // project's Lighthouse snapshot is checked here. Unknown keys are rejected so
 // a typo can't silently drop a score.
 const LIGHTHOUSE_KEYS = ["measuredAt", "formFactor", "scores"];
-const LIGHTHOUSE_SCORES = ["performance", "accessibility", "bestPractices", "seo"];
+const LIGHTHOUSE_SCORES = [
+  "performance",
+  "accessibility",
+  "bestPractices",
+  "seo",
+];
 const FORM_FACTORS = ["mobile", "desktop"];
 
-const unknownKeys = (obj, allowed) => Object.keys(obj).filter((k) => !allowed.includes(k));
+const unknownKeys = (obj, allowed) =>
+  Object.keys(obj).filter((k) => !allowed.includes(k));
 
 const validateLighthouse = (doc) => {
   if (doc._type !== "project" || doc.lighthouse === undefined) return;
   const lh = doc.lighthouse;
   if (!doc.link) {
-    throw new Error(`"lighthouse" requires "link": the scores describe that URL`);
+    throw new Error(
+      `"lighthouse" requires "link": the scores describe that URL`,
+    );
   }
   if (!lh || typeof lh !== "object" || Array.isArray(lh)) {
-    throw new Error(`"lighthouse" must be an object with ${LIGHTHOUSE_KEYS.join(", ")}`);
+    throw new Error(
+      `"lighthouse" must be an object with ${LIGHTHOUSE_KEYS.join(", ")}`,
+    );
   }
   const extra = unknownKeys(lh, LIGHTHOUSE_KEYS);
-  if (extra.length) throw new Error(`"lighthouse" has unknown keys: ${extra.join(", ")}`);
+  if (extra.length)
+    throw new Error(`"lighthouse" has unknown keys: ${extra.join(", ")}`);
 
   // YAML parses an unquoted date into a Date at UTC midnight.
-  const measuredAt = lh.measuredAt instanceof Date ? lh.measuredAt.toISOString().slice(0, 10) : lh.measuredAt;
+  const measuredAt =
+    lh.measuredAt instanceof Date
+      ? lh.measuredAt.toISOString().slice(0, 10)
+      : lh.measuredAt;
   const isRealDate =
     typeof measuredAt === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(measuredAt) &&
     new Date(`${measuredAt}T00:00:00Z`).toISOString().startsWith(measuredAt);
   if (!isRealDate) {
-    throw new Error(`"lighthouse.measuredAt" is missing or invalid (format YYYY-MM-DD): ${lh.measuredAt}`);
+    throw new Error(
+      `"lighthouse.measuredAt" is missing or invalid (format YYYY-MM-DD): ${lh.measuredAt}`,
+    );
   }
   lh.measuredAt = measuredAt;
 
   if (!FORM_FACTORS.includes(lh.formFactor)) {
-    throw new Error(`"lighthouse.formFactor" must be ${FORM_FACTORS.join(" or ")}: ${lh.formFactor}`);
+    throw new Error(
+      `"lighthouse.formFactor" must be ${FORM_FACTORS.join(" or ")}: ${lh.formFactor}`,
+    );
   }
 
   const scores = lh.scores;
   if (!scores || typeof scores !== "object" || Array.isArray(scores)) {
-    throw new Error(`"lighthouse.scores" must be an object with ${LIGHTHOUSE_SCORES.join(", ")}`);
+    throw new Error(
+      `"lighthouse.scores" must be an object with ${LIGHTHOUSE_SCORES.join(", ")}`,
+    );
   }
   const extraScores = unknownKeys(scores, LIGHTHOUSE_SCORES);
   if (extraScores.length) {
-    throw new Error(`"lighthouse.scores" has unknown keys: ${extraScores.join(", ")}`);
+    throw new Error(
+      `"lighthouse.scores" has unknown keys: ${extraScores.join(", ")}`,
+    );
   }
   for (const key of LIGHTHOUSE_SCORES) {
     const score = scores[key];
     if (!Number.isInteger(score) || score < 0 || score > 100) {
-      throw new Error(`"lighthouse.scores.${key}" must be an integer between 0 and 100: ${score}`);
+      throw new Error(
+        `"lighthouse.scores.${key}" must be an integer between 0 and 100: ${score}`,
+      );
     }
   }
 };
