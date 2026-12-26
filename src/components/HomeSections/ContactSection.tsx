@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import {
   Container,
   Heading,
@@ -13,9 +13,10 @@ import {
   Input,
   Textarea,
   Button,
+  CopyButton,
   toast,
 } from "@abelardo-salazar/core-ui-design-system";
-import { Check, Copy, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { sendContactAction } from "@/utils/send-contact";
@@ -35,18 +36,6 @@ export const ContactSection = ({
 }: ContactSectionProps = {}) => {
   const t = useTranslations("Contact");
   const [isPending, startTransition] = useTransition();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteConfig.links.email);
-      setCopied(true);
-      toast.success(t("emailCopied"));
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error(t("emailCopyError"));
-    }
-  };
 
   const {
     register,
@@ -89,22 +78,17 @@ export const ContactSection = ({
             {t("directChannels")}
           </Text>
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-            <Button
-              type="button"
+            <CopyButton
+              value={siteConfig.links.email}
+              label={siteConfig.links.email}
+              copiedLabel={t("emailCopied")}
               variant="outline"
               size="sm"
               shape="pill"
-              onClick={handleCopyEmail}
               aria-label={t("copyEmail")}
-              className="gap-2"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-secondary" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
-              {siteConfig.links.email}
-            </Button>
+              onCopy={() => toast.success(t("emailCopied"))}
+              onCopyError={() => toast.error(t("emailCopyError"))}
+            />
             <Button variant="ghost" size="icon" shape="pill" asChild>
               <a
                 href={siteConfig.links.linkedin}

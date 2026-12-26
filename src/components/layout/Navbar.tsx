@@ -37,29 +37,24 @@ export const Navbar = () => {
           href={`/${locale}`}
           className="hover:opacity-80 transition-opacity"
         >
-          {!isMounted ? (
-            <div className="h-10 w-[192px]" /> // Invisible placeholder to avoid layout shift
-          ) : isDark ? (
-            <Image
-              src="/logo-dark.png"
-              alt={siteConfig.name}
-              width={384}
-              height={75}
-              className="h-10 w-auto"
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          ) : (
-            <Image
-              src="/logo-light.png"
-              alt={siteConfig.name}
-              width={384}
-              height={75}
-              className="h-10 w-auto"
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          )}
+          <Image
+            src="/logo-light.png"
+            alt={siteConfig.name}
+            width={384}
+            height={75}
+            className="h-10 w-auto dark:hidden"
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+          <Image
+            src="/logo-dark.png"
+            alt={siteConfig.name}
+            width={384}
+            height={75}
+            className="h-10 w-auto hidden dark:block"
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
         </Link>
 
         <div className="hidden md:flex items-center gap-2">
@@ -80,6 +75,7 @@ export const Navbar = () => {
               size="sm"
               onClick={() => switchLocale(nextLocale)}
               aria-label={t("switchLanguage")}
+              title={t("switchLanguage")}
               className="gap-1.5 font-mono text-xs uppercase"
             >
               <Languages className="w-4 h-4" />
