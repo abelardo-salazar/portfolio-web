@@ -1,7 +1,6 @@
 "use client";
 import { Project } from "@/types/data";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import {
   Card,
   CardHeader,
@@ -27,29 +26,11 @@ export const ProjectCard = ({ project, index, locale }: ProjectCardProps) => {
   const visibleTags = project.tags.slice(0, 3);
   const extraTagCount = project.tags.length - visibleTags.length;
   const href = `/${locale}/projects/${project.slug}`;
-  const coverImage = project.images?.[0];
   const plainDescription = stripInlineCode(project.description[locale]);
 
   return (
     <MotionReveal delay={Math.min(index * 0.06, 0.24)} className="h-full">
       <Card className="group h-full flex flex-col overflow-hidden bg-base-100/70 dark:bg-base-200/40 border-base-content/10 hover:border-primary/40 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 motion-reduce:transform-none">
-        {coverImage && (
-          <Link
-            href={href}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="relative aspect-video w-full overflow-hidden border-b border-base-content/10 bg-base-200/60"
-          >
-            <Image
-              src={coverImage}
-              alt=""
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none"
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          </Link>
-        )}
-
         <CardHeader className="flex-grow pb-4">
           <div className="flex justify-between items-center mb-2.5">
             <span className="text-xs font-mono text-base-content/70">
@@ -72,7 +53,7 @@ export const ProjectCard = ({ project, index, locale }: ProjectCardProps) => {
               {project.title[locale]}
             </Link>
           </CardTitle>
-          <CardDescription className="text-base-content/80 line-clamp-2 leading-relaxed">
+          <CardDescription className="text-base-content/80 line-clamp-3 leading-relaxed">
             {plainDescription}
           </CardDescription>
         </CardHeader>

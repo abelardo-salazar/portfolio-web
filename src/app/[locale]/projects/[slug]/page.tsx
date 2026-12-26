@@ -157,7 +157,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
           <div className="md:col-span-2 space-y-8">
             <section>
-              <Heading level="h2" className="mb-4 text-xl tracking-tight">
+              <Heading
+                level="h2"
+                className="mb-4 text-xl md:text-2xl lg:text-2xl font-bold tracking-tight"
+              >
                 {t("overview")}
               </Heading>
               <Text size="lg" className="leading-relaxed text-base-content/85">
@@ -179,7 +182,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="p-6 rounded-2xl bg-base-content/5 border border-base-content/10">
               <Heading
                 level="h2"
-                className="text-sm uppercase tracking-widest text-primary font-bold mb-4"
+                className="text-xs md:text-xs lg:text-xs uppercase tracking-widest text-primary font-bold mb-4"
               >
                 {t("technologies")}
               </Heading>

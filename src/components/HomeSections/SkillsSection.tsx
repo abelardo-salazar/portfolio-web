@@ -43,7 +43,10 @@ export const SkillsSection = ({ skills }: SkillsSectionProps) => {
           <MotionReveal delay={0.05} className="md:col-span-2">
             <Card className="bg-base-100/60 dark:bg-base-200/40 border-base-content/10 hover:border-primary/30 transition-colors">
               <CardContent className="p-6 md:p-8 flex flex-col gap-5">
-                <Heading level="h3" className="text-xl text-primary">
+                <Heading
+                  level="h3"
+                  className="text-lg md:text-xl lg:text-xl text-primary"
+                >
                   {t("technical")}
                 </Heading>
                 <div className="flex flex-wrap gap-2.5">
@@ -65,7 +68,10 @@ export const SkillsSection = ({ skills }: SkillsSectionProps) => {
           <MotionReveal delay={0.12}>
             <Card className="h-full bg-base-100/60 dark:bg-base-200/40 border-base-content/10 hover:border-primary/30 transition-colors">
               <CardContent className="p-6 md:p-8 flex flex-col gap-5 h-full">
-                <Heading level="h3" className="text-xl text-primary">
+                <Heading
+                  level="h3"
+                  className="text-lg md:text-xl lg:text-xl text-primary"
+                >
                   {t("soft")}
                 </Heading>
                 <div className="grid grid-cols-1 gap-y-3.5">
@@ -93,7 +99,10 @@ export const SkillsSection = ({ skills }: SkillsSectionProps) => {
           <MotionReveal delay={0.18}>
             <Card className="h-full bg-base-100/60 dark:bg-base-200/40 border-base-content/10 hover:border-primary/30 transition-colors">
               <CardContent className="p-6 md:p-8 flex flex-col gap-5 h-full">
-                <Heading level="h3" className="text-xl text-primary">
+                <Heading
+                  level="h3"
+                  className="text-lg md:text-xl lg:text-xl text-primary"
+                >
                   {t("languages")}
                 </Heading>
                 <div className="flex flex-col gap-4">
