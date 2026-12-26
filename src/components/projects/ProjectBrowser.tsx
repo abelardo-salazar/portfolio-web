@@ -117,6 +117,8 @@ export const ProjectBrowser = ({ projects }: { projects: Project[] }) => {
           )}
         </div>
 
+        <h2 className="sr-only">{t("resultsCount", { count: resultCount })}</h2>
+
         <div
           className={`grid ${
             filteredProjects.length <= 2

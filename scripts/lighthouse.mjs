@@ -6,22 +6,43 @@
 // just run. --out only accepts the folders in OUTPUT_DIRS.
 
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { swapLocale } from "lighthouse/shared/localization/swap-locale.js";
-import { groupDefinitions, groups, OUTPUT_DIRS, outputDir, removeOutputDir, REPO_ROOT } from "./lighthouse-groups.mjs";
+import {
+  groupDefinitions,
+  groups,
+  OUTPUT_DIRS,
+  outputDir,
+  removeOutputDir,
+  REPO_ROOT,
+} from "./lighthouse-groups.mjs";
 import { getLighthouseUrls } from "./lighthouse-urls.mjs";
 
 const args = process.argv.slice(2);
-const BASE_URL = args.find((a) => !a.startsWith("--")) ?? "http://localhost:3000";
-const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+const BASE_URL =
+  args.find((a) => !a.startsWith("--")) ?? "http://localhost:3000";
+const only = args
+  .find((a) => a.startsWith("--only="))
+  ?.slice(7)
+  .split(",");
 // Throws on anything outside OUTPUT_DIRS, before the cleanup below runs.
-const OUT_DIR = outputDir(args.find((a) => a.startsWith("--out="))?.slice(6) ?? OUTPUT_DIRS.ci);
+const OUT_DIR = outputDir(
+  args.find((a) => a.startsWith("--out="))?.slice(6) ?? OUTPUT_DIRS.ci,
+);
 const LHCI = createRequire(import.meta.url).resolve("@lhci/cli/src/cli.js");
 // lighthouse/blocking.mjs builds its audit lists from this root copy; LHCI
 // must measure with the same one or assertions drift silently.
-const EXPECTED_LH_VERSION = createRequire(import.meta.url)("lighthouse/package.json").version;
+const EXPECTED_LH_VERSION = createRequire(import.meta.url)(
+  "lighthouse/package.json",
+).version;
 const READY_TIMEOUT_MS = 60_000;
 // Audit titles go to the PDF report, whose text is Spanish.
 const REPORT_LOCALE = "es";
@@ -47,7 +68,9 @@ async function waitForServer() {
       await sleep(1000);
     }
   }
-  throw new Error(`Server at ${BASE_URL} not ready after ${READY_TIMEOUT_MS}ms`);
+  throw new Error(
+    `Server at ${BASE_URL} not ready after ${READY_TIMEOUT_MS}ms`,
+  );
 }
 
 const IS_WINDOWS = process.platform === "win32";
@@ -123,7 +146,9 @@ async function stopTree(child) {
   if (child.exitCode !== null || child.signalCode !== null) return;
   const exited = new Promise((resolve) => child.once("close", resolve));
   if (IS_WINDOWS) {
-    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], {
+      stdio: "ignore",
+    });
     await exited;
     return;
   }
@@ -170,7 +195,9 @@ function settingsFlags(settings) {
 // Audits that move the category score. Shared by the counts and the failing
 // list so every ✗ in the PDF also shows up in its detail section.
 const weightedAudits = (lhr, category) =>
-  category.auditRefs.map((ref) => ({ ref, audit: lhr.audits[ref.id] })).filter(({ ref, audit }) => ref.weight > 0 && audit.score !== null);
+  category.auditRefs
+    .map((ref) => ({ ref, audit: lhr.audits[ref.id] }))
+    .filter(({ ref, audit }) => ref.weight > 0 && audit.score !== null);
 
 // Pass threshold as in the Lighthouse report's "Passed audits". Lighthouse
 // sets weight 0 on not-applicable audits, so those are counted apart.
@@ -179,7 +206,9 @@ function auditCounts(lhr, category) {
   return {
     passed: weighted.filter(({ audit }) => audit.score >= 0.9).length,
     failed: weighted.filter(({ audit }) => audit.score < 0.9).length,
-    notApplicable: category.auditRefs.filter((ref) => lhr.audits[ref.id].scoreDisplayMode === "notApplicable").length,
+    notApplicable: category.auditRefs.filter(
+      (ref) => lhr.audits[ref.id].scoreDisplayMode === "notApplicable",
+    ).length,
   };
 }
 
@@ -199,7 +228,9 @@ class VersionGuardError extends Error {}
 // Reads the raw LHRs collect just wrote, before upload/assert/summary.
 function checkLighthouseVersion(cwd) {
   const lhrDir = path.join(cwd, ".lighthouseci");
-  const files = existsSync(lhrDir) ? readdirSync(lhrDir).filter((f) => /^lhr-.*\.json$/.test(f)) : [];
+  const files = existsSync(lhrDir)
+    ? readdirSync(lhrDir).filter((f) => /^lhr-.*\.json$/.test(f))
+    : [];
   // A guard that checked nothing must not pass.
   if (!files.length) {
     throw new VersionGuardError(
@@ -207,7 +238,13 @@ function checkLighthouseVersion(cwd) {
         `@lhci/cli may have changed its result file naming.`,
     );
   }
-  const measured = new Set(files.map((f) => JSON.parse(readFileSync(path.join(lhrDir, f), "utf8")).lighthouseVersion));
+  const measured = new Set(
+    files.map(
+      (f) =>
+        JSON.parse(readFileSync(path.join(lhrDir, f), "utf8"))
+          .lighthouseVersion,
+    ),
+  );
   const mismatched = [...measured].filter((v) => v !== EXPECTED_LH_VERSION);
   if (mismatched.length) {
     throw new VersionGuardError(
@@ -235,14 +272,23 @@ async function runGroup(group) {
   checkLighthouseVersion(cwd);
 
   // The filesystem manifest marks the median run of each URL.
-  await lhci(group, cwd, ["upload", "--target=filesystem", "--outputDir=reports"]);
-  const manifest = JSON.parse(readFileSync(path.join(cwd, "reports", "manifest.json"), "utf8"));
+  await lhci(group, cwd, [
+    "upload",
+    "--target=filesystem",
+    "--outputDir=reports",
+  ]);
+  const manifest = JSON.parse(
+    readFileSync(path.join(cwd, "reports", "manifest.json"), "utf8"),
+  );
   let environment;
   const rows = manifest
     .filter((entry) => entry.isRepresentativeRun)
     .map((entry) => {
       // Lighthouse's own translations, so the PDF names audits in plain words.
-      const lhr = swapLocale(JSON.parse(readFileSync(entry.jsonPath, "utf8")), REPORT_LOCALE).lhr;
+      const lhr = swapLocale(
+        JSON.parse(readFileSync(entry.jsonPath, "utf8")),
+        REPORT_LOCALE,
+      ).lhr;
       environment ??= {
         lighthouseVersion: lhr.lighthouseVersion,
         userAgent: lhr.environment.hostUserAgent,
@@ -258,9 +304,17 @@ async function runGroup(group) {
       return {
         path: new URL(entry.url).pathname,
         scores: Object.fromEntries(
-          Object.entries(lhr.categories).map(([id, c]) => [id, Math.round(c.score * 100)]),
+          Object.entries(lhr.categories).map(([id, c]) => [
+            id,
+            Math.round(c.score * 100),
+          ]),
         ),
-        counts: Object.fromEntries(Object.entries(lhr.categories).map(([id, c]) => [id, auditCounts(lhr, c)])),
+        counts: Object.fromEntries(
+          Object.entries(lhr.categories).map(([id, c]) => [
+            id,
+            auditCounts(lhr, c),
+          ]),
+        ),
         metrics: perfMetrics(lhr),
         failing: ids,
         audits: ids.map((id) => {
@@ -278,14 +332,17 @@ async function runGroup(group) {
     ["assert", `--config=${path.join(REPO_ROOT, "lighthouse", group.assert)}`],
     // Configs can't tell groups apart by URL, so they read the group here.
     {
-      LH_FORM_FACTOR: group.settings.preset === "desktop" ? "desktop" : "mobile",
+      LH_FORM_FACTOR:
+        group.settings.preset === "desktop" ? "desktop" : "mobile",
       LH_COLOR_SCHEME: group.colorScheme,
       LH_CATEGORIES: group.settings.onlyCategories.join(","),
     },
   );
   const resultsFile = path.join(cwd, ".lighthouseci", "assertion-results.json");
   // Missing when assert crashes before evaluating; its exit code still counts.
-  const assertions = (existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, "utf8")) : []).map((a) => ({
+  const assertions = (
+    existsSync(resultsFile) ? JSON.parse(readFileSync(resultsFile, "utf8")) : []
+  ).map((a) => ({
     level: a.level,
     path: new URL(a.url).pathname,
     audit: a.auditProperty ? `${a.auditId}:${a.auditProperty}` : a.auditId,
@@ -293,7 +350,13 @@ async function runGroup(group) {
     actual: a.actual,
   }));
 
-  return { group, rows, environment, assertions, failed: assertStatus !== 0 ? "assert" : undefined };
+  return {
+    group,
+    rows,
+    environment,
+    assertions,
+    failed: assertStatus !== 0 ? "assert" : undefined,
+  };
 }
 
 function toMarkdown(urls, results) {
@@ -306,7 +369,10 @@ function toMarkdown(urls, results) {
   ];
   for (const { group, rows, failed, assertions = [] } of results) {
     const status = failed ? `**${failed} failed**` : "passed";
-    lines.push(`## ${group.name} (${group.runs} run${group.runs > 1 ? "s, median" : ""}): ${status}`, ``);
+    lines.push(
+      `## ${group.name} (${group.runs} run${group.runs > 1 ? "s, median" : ""}): ${status}`,
+      ``,
+    );
     if (!rows) continue;
     const categories = Object.keys(rows[0]?.scores ?? {});
     lines.push(
@@ -322,7 +388,10 @@ function toMarkdown(urls, results) {
       lines.push(
         `| Level | Path | Assertion | Expected | Actual |`,
         `|---|---|---|---:|---:|`,
-        ...assertions.map((a) => `| ${a.level} | ${a.path} | ${a.audit} | ${a.expected} | ${a.actual} |`),
+        ...assertions.map(
+          (a) =>
+            `| ${a.level} | ${a.path} | ${a.audit} | ${a.expected} | ${a.actual} |`,
+        ),
         ``,
       );
     }
@@ -343,7 +412,8 @@ function git(...gitArgs) {
 // Validate before waiting or cleaning: a typo must not wipe the last reports.
 const knownGroups = groupDefinitions().map((g) => g.name);
 const unknown = (only ?? []).filter((name) => !knownGroups.includes(name));
-if (unknown.length) throw new Error(`Unknown group in --only: ${unknown.join(",")}`);
+if (unknown.length)
+  throw new Error(`Unknown group in --only: ${unknown.join(",")}`);
 
 await waitForServer();
 const urls = await getLighthouseUrls(BASE_URL);
@@ -351,13 +421,17 @@ const selected = groups(urls).filter((g) => !only || only.includes(g.name));
 
 // Performance depends on CPU, so those groups never share the machine. The
 // rest read the DOM and are deterministic, so they can run side by side.
-const measuresPerformance = (g) => g.settings.onlyCategories.includes("performance");
+const measuresPerformance = (g) =>
+  g.settings.onlyCategories.includes("performance");
 
 async function runAll() {
   const byName = new Map();
   const parallel = selected.filter((g) => !measuresPerformance(g));
-  (await Promise.all(parallel.map(runGroup))).forEach((r) => byName.set(r.group.name, r));
-  for (const g of selected.filter(measuresPerformance)) byName.set(g.name, await runGroup(g));
+  (await Promise.all(parallel.map(runGroup))).forEach((r) =>
+    byName.set(r.group.name, r),
+  );
+  for (const g of selected.filter(measuresPerformance))
+    byName.set(g.name, await runGroup(g));
   // Definition order, not completion order.
   return selected.map((g) => byName.get(g.name));
 }
@@ -389,11 +463,17 @@ const meta = {
   executedGroups: selected.map((g) => g.name),
   // Only set by scripts/lighthouse-report.mjs; absent when run on its own (CI).
   build: process.env.LH_BUILD_MODE
-    ? { mode: process.env.LH_BUILD_MODE, builtAt: process.env.LH_BUILD_TIME || undefined }
+    ? {
+        mode: process.env.LH_BUILD_MODE,
+        builtAt: process.env.LH_BUILD_TIME || undefined,
+      }
     : undefined,
 };
 
-writeFileSync(path.join(OUT_DIR, "summary.json"), JSON.stringify({ meta, urls, results }, null, 2));
+writeFileSync(
+  path.join(OUT_DIR, "summary.json"),
+  JSON.stringify({ meta, urls, results }, null, 2),
+);
 writeFileSync(path.join(OUT_DIR, "summary.md"), toMarkdown(urls, results));
 console.log(`\nSummary: ${path.join(OUT_DIR, "summary.md")}`);
 

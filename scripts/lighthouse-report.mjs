@@ -7,25 +7,43 @@
 // the last report is kept, and it's replaced only when a run completes.
 
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, lstatSync, readFileSync, renameSync, statSync } from "node:fs";
+import {
+  existsSync,
+  lstatSync,
+  readFileSync,
+  renameSync,
+  statSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
-import { groupDefinitions, OUTPUT_DIRS, outputDir, removeOutputDir, REPO_ROOT } from "./lighthouse-groups.mjs";
+import {
+  groupDefinitions,
+  OUTPUT_DIRS,
+  outputDir,
+  removeOutputDir,
+  REPO_ROOT,
+} from "./lighthouse-groups.mjs";
 
 const FLAGS = ["--no-build"];
 const args = process.argv.slice(2);
 // Validated before anything is built, deleted or replaced.
 const unknownArgs = args.filter((a) => !FLAGS.includes(a));
 if (unknownArgs.length) {
-  console.error(`Unknown argument(s): ${unknownArgs.join(" ")}. Allowed: ${FLAGS.join(" ")}`);
+  console.error(
+    `Unknown argument(s): ${unknownArgs.join(" ")}. Allowed: ${FLAGS.join(" ")}`,
+  );
   process.exit(2);
 }
 const SKIP_BUILD = args.includes("--no-build");
 const BUILD_ID = path.join(REPO_ROOT, ".next", "BUILD_ID");
 if (SKIP_BUILD && !existsSync(BUILD_ID)) {
-  console.error("--no-build needs an existing build, but .next/BUILD_ID is missing. Run without --no-build.");
-  console.error(`Nothing was touched; the previous report in ${OUTPUT_DIRS.report}/ is intact.`);
+  console.error(
+    "--no-build needs an existing build, but .next/BUILD_ID is missing. Run without --no-build.",
+  );
+  console.error(
+    `Nothing was touched; the previous report in ${OUTPUT_DIRS.report}/ is intact.`,
+  );
   process.exit(2);
 }
 
@@ -53,7 +71,11 @@ let interrupted;
 function startNode(nodeArgs, { captureTo } = {}) {
   const child = spawn(process.execPath, nodeArgs, {
     cwd: REPO_ROOT,
-    stdio: ["ignore", captureTo ? "pipe" : "inherit", captureTo ? "pipe" : "inherit"],
+    stdio: [
+      "ignore",
+      captureTo ? "pipe" : "inherit",
+      captureTo ? "pipe" : "inherit",
+    ],
     // POSIX: own process group, so the whole tree (Next workers, Chrome) can
     // be signalled at once. Windows: detached would open a new console window;
     // taskkill /T covers the tree there.
@@ -79,18 +101,24 @@ function startNode(nodeArgs, { captureTo } = {}) {
   return child;
 }
 
-const isRunning = (child) => child.exitCode === null && child.signalCode === null;
+const isRunning = (child) =>
+  child.exitCode === null && child.signalCode === null;
 
 async function stopChild(child) {
   if (!isRunning(child)) return;
   if (IS_WINDOWS) {
-    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], {
+      stdio: "ignore",
+    });
   } else {
     try {
       process.kill(-child.pid, "SIGTERM");
     } catch {}
   }
-  const stopped = await Promise.race([child.exited.then(() => true), sleep(STOP_TIMEOUT_MS).then(() => false)]);
+  const stopped = await Promise.race([
+    child.exited.then(() => true),
+    sleep(STOP_TIMEOUT_MS).then(() => false),
+  ]);
   if (!stopped && !IS_WINDOWS) {
     try {
       process.kill(-child.pid, "SIGKILL");
@@ -106,7 +134,9 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
     if (interrupted) process.exit(130);
     interrupted = signal;
-    console.error(`\n${signal} received: stopping the server and the measurement...`);
+    console.error(
+      `\n${signal} received: stopping the server and the measurement...`,
+    );
     stopAll();
   });
 }
@@ -156,11 +186,17 @@ async function waitForServer(baseUrl, server) {
 // the PDF shows, not a broken run). Returns the groups that failed assertions.
 function checkStagedRun() {
   const summaryFile = path.join(STAGING_DIR, "summary.json");
-  if (!existsSync(summaryFile)) throw new Error("The measurement wrote no summary.json");
+  if (!existsSync(summaryFile))
+    throw new Error("The measurement wrote no summary.json");
   const { results = [] } = JSON.parse(readFileSync(summaryFile, "utf8"));
-  const measured = new Set(results.filter((r) => r.failed !== "collect").map((r) => r.group.name));
+  const measured = new Set(
+    results.filter((r) => r.failed !== "collect").map((r) => r.group.name),
+  );
   const missing = groupDefinitions().filter((g) => !measured.has(g.name));
-  if (missing.length) throw new Error(`Groups not measured: ${missing.map((g) => g.name).join(", ")}`);
+  if (missing.length)
+    throw new Error(
+      `Groups not measured: ${missing.map((g) => g.name).join(", ")}`,
+    );
   return results.filter((r) => r.failed === "assert").map((r) => r.group.name);
 }
 
@@ -171,7 +207,8 @@ function renameWithRetry(from, to) {
     try {
       return renameSync(from, to);
     } catch (err) {
-      if (attempt >= 5 || !["EPERM", "EBUSY", "EACCES"].includes(err.code)) throw err;
+      if (attempt >= 5 || !["EPERM", "EBUSY", "EACCES"].includes(err.code))
+        throw err;
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300);
     }
   }
@@ -197,7 +234,8 @@ function publishReport() {
 
 // A backup without a report means a previous run died mid-swap: restore it.
 function recoverInterruptedSwap() {
-  if (existsSync(BACKUP_DIR) && !existsSync(REPORT_DIR)) renameWithRetry(BACKUP_DIR, REPORT_DIR);
+  if (existsSync(BACKUP_DIR) && !existsSync(REPORT_DIR))
+    renameWithRetry(BACKUP_DIR, REPORT_DIR);
   removeOutputDir(BACKUP_DIR);
   removeOutputDir(STAGING_DIR);
 }
@@ -215,7 +253,8 @@ try {
     console.log("Reusing the existing build (--no-build).");
   } else {
     console.log("Building...");
-    if ((await runNode([NEXT_BIN, "build"])) !== 0) throw new Error("next build failed");
+    if ((await runNode([NEXT_BIN, "build"])) !== 0)
+      throw new Error("next build failed");
   }
   // Inherited by scripts/lighthouse.mjs, which records them in summary.json.
   process.env.LH_BUILD_MODE = SKIP_BUILD ? "reused" : "fresh";
@@ -223,17 +262,32 @@ try {
 
   const port = await freePort();
   const baseUrl = `http://${HOST}:${port}`;
-  const server = startNode([NEXT_BIN, "start", "-H", HOST, "-p", String(port)], { captureTo: serverLog });
+  const server = startNode(
+    [NEXT_BIN, "start", "-H", HOST, "-p", String(port)],
+    { captureTo: serverLog },
+  );
   await waitForServer(baseUrl, server);
   console.log(`Serving the build at ${baseUrl}`);
 
   // Exit code ignored on purpose: assertion failures exit 1 too, and the
   // staged summary tells them apart from a broken run.
-  await runNode([path.join(REPO_ROOT, "scripts", "lighthouse.mjs"), baseUrl, `--out=${OUTPUT_DIRS.staging}`]);
+  await runNode([
+    path.join(REPO_ROOT, "scripts", "lighthouse.mjs"),
+    baseUrl,
+    `--out=${OUTPUT_DIRS.staging}`,
+  ]);
   const failedGroups = checkStagedRun();
 
-  const pdfArgs = [`--in=${STAGING_DIR}`, `--out=${path.join(STAGING_DIR, PDF_NAME)}`];
-  if ((await runNode([path.join(REPO_ROOT, "scripts", "lighthouse-pdf.mjs"), ...pdfArgs])) !== 0) {
+  const pdfArgs = [
+    `--in=${STAGING_DIR}`,
+    `--out=${path.join(STAGING_DIR, PDF_NAME)}`,
+  ];
+  if (
+    (await runNode([
+      path.join(REPO_ROOT, "scripts", "lighthouse-pdf.mjs"),
+      ...pdfArgs,
+    ])) !== 0
+  ) {
     throw new Error("PDF generation failed");
   }
 
@@ -252,17 +306,24 @@ try {
 
   console.log(`\nReport: ${path.join(REPORT_DIR, PDF_NAME)}`);
   if (failedGroups.length) {
-    console.error(`Assertions failed in: ${failedGroups.join(", ")} (see the PDF).`);
+    console.error(
+      `Assertions failed in: ${failedGroups.join(", ")} (see the PDF).`,
+    );
     exitCode = 1;
   }
 } catch (err) {
   // Killing the children can surface as another error first; the signal wins.
   exitCode = interrupted ? 130 : 1;
-  console.error(`\n${interrupted ? `Interrupted by ${interrupted}` : err.message}`);
+  console.error(
+    `\n${interrupted ? `Interrupted by ${interrupted}` : err.message}`,
+  );
   if (!interrupted && serverLog.length) {
     console.error(`\nLast lines from next start:\n${serverLog.join("\n")}`);
   }
-  if (!keepStaging) console.error(`The previous report in ${OUTPUT_DIRS.report}/ was left untouched.`);
+  if (!keepStaging)
+    console.error(
+      `The previous report in ${OUTPUT_DIRS.report}/ was left untouched.`,
+    );
 } finally {
   await stopAll();
   if (!keepStaging) removeOutputDir(STAGING_DIR);

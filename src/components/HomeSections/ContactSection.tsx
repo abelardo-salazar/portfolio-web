@@ -84,55 +84,60 @@ export const ContactSection = ({
           </Text>
         </div>
 
-            <div className="pt-4 border-t border-base-content/10 space-y-3">
-              <Text size="sm" className="text-base-content/70">
-                {t("directChannels")}
-              </Text>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  shape="pill"
-                  onClick={handleCopyEmail}
-                  aria-label={t("copyEmail")}
-                  className="gap-2"
-                >
-                  {copied ? (
-                    <Check className="w-4 h-4 text-secondary" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                  {siteConfig.links.email}
-                </Button>
-                <Button variant="ghost" size="icon" shape="pill" asChild>
-                  <a
-                    href={siteConfig.links.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                </Button>
-                <Button variant="ghost" size="icon" shape="pill" asChild>
-                  <a
-                    href={siteConfig.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                </Button>
-              </div>
-            </div>
+        <div className="pt-4 border-t border-base-content/10 space-y-3">
+          <Text size="sm" className="text-base-content/70">
+            {t("directChannels")}
+          </Text>
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              shape="pill"
+              onClick={handleCopyEmail}
+              aria-label={t("copyEmail")}
+              className="gap-2"
+            >
+              {copied ? (
+                <Check className="w-4 h-4 text-secondary" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
+              {siteConfig.links.email}
+            </Button>
+            <Button variant="ghost" size="icon" shape="pill" asChild>
+              <a
+                href={siteConfig.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            </Button>
+            <Button variant="ghost" size="icon" shape="pill" asChild>
+              <a
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            </Button>
           </div>
+        </div>
+      </div>
 
-          <div className="lg:col-span-3">
-            <Card>
-              <CardContent className="p-6 md:p-8">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="lg:col-span-3">
+        <Card>
+          <CardContent className="p-6 md:p-8">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="space-y-6"
+              noValidate
+              aria-busy={isPending}
+            >
               {/* Anti-spam honeypot: invisible to people, tempting to bots
                   that autofill every input they find. Don't render it visible
                   or remove it from the DOM (display:none is the first thing
@@ -141,7 +146,11 @@ export const ContactSection = ({
                   browser autofill away from it. */}
               <div
                 aria-hidden="true"
-                style={{ position: "absolute", left: "-9999px", top: "-9999px" }}
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  top: "-9999px",
+                }}
               >
                 <input
                   type="text"
@@ -174,8 +183,8 @@ export const ContactSection = ({
             </form>
           </CardContent>
         </Card>
-          </div>
-        </div>
+      </div>
+    </div>
   );
 
   if (compact) {

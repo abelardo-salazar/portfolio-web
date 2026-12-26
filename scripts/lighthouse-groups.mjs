@@ -7,7 +7,9 @@ import { existsSync, lstatSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REPO_ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+export const REPO_ROOT = path.resolve(
+  fileURLToPath(new URL("..", import.meta.url)),
+);
 
 // The only folders these scripts may write to or delete, all directly under
 // the repo root. Keep in sync with .gitignore.
@@ -22,7 +24,9 @@ export const OUTPUT_DIRS = {
 // user-supplied folders before touching anything.
 export function outputDir(name) {
   if (!Object.values(OUTPUT_DIRS).includes(name)) {
-    throw new Error(`Unknown output folder "${name}" (allowed: ${Object.values(OUTPUT_DIRS).join(", ")})`);
+    throw new Error(
+      `Unknown output folder "${name}" (allowed: ${Object.values(OUTPUT_DIRS).join(", ")})`,
+    );
   }
   return path.join(REPO_ROOT, name);
 }
@@ -31,11 +35,15 @@ export function outputDir(name) {
 // neither a bad argument nor a crafted link can redirect the delete.
 export function removeOutputDir(dir) {
   const resolved = path.resolve(dir);
-  if (path.dirname(resolved) !== REPO_ROOT || !Object.values(OUTPUT_DIRS).includes(path.basename(resolved))) {
+  if (
+    path.dirname(resolved) !== REPO_ROOT ||
+    !Object.values(OUTPUT_DIRS).includes(path.basename(resolved))
+  ) {
     throw new Error(`Refusing to delete unexpected path: ${resolved}`);
   }
   if (!existsSync(resolved)) return;
-  if (lstatSync(resolved).isSymbolicLink()) throw new Error(`Refusing to delete symlink: ${resolved}`);
+  if (lstatSync(resolved).isSymbolicLink())
+    throw new Error(`Refusing to delete symlink: ${resolved}`);
   rmSync(resolved, { recursive: true, force: true });
 }
 
@@ -72,7 +80,10 @@ export const groups = (urls) => [
     urls: urls.notFound,
     runs: 1,
     colorScheme: "light",
-    settings: { onlyCategories: ["accessibility", "best-practices"], ignoreStatusCode: true },
+    settings: {
+      onlyCategories: ["accessibility", "best-practices"],
+      ignoreStatusCode: true,
+    },
     assert: "blocking.mjs",
   },
   {
@@ -89,10 +100,14 @@ export const groups = (urls) => [
     urls: urls.informative,
     runs: 3,
     colorScheme: "light",
-    settings: { preset: "desktop", onlyCategories: ["performance", "best-practices"] },
+    settings: {
+      preset: "desktop",
+      onlyCategories: ["performance", "best-practices"],
+    },
     assert: "informative.mjs",
   },
 ];
 
 // Group definitions without URLs, for consumers that only need the metadata.
-export const groupDefinitions = () => groups({ blocking: [], notFound: [], informative: [] });
+export const groupDefinitions = () =>
+  groups({ blocking: [], notFound: [], informative: [] });

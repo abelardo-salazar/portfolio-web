@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  SwitchField,
-  Skeleton,
-} from "@abelardo-salazar/core-ui-design-system";
+import { SwitchField, Skeleton } from "@abelardo-salazar/core-ui-design-system";
 import { useTranslations } from "next-intl";
 import { useThemeManager } from "@/hooks/use-theme-manager";
 

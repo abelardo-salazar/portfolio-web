@@ -18,26 +18,26 @@ updates:
       next:
         applies-to: security-updates
         patterns:
-          - 'next'
-          - 'eslint-config-next'
+          - "next"
+          - "eslint-config-next"
       react:
         applies-to: security-updates
         patterns:
-          - 'react'
-          - 'react-dom'
+          - "react"
+          - "react-dom"
       radix:
         applies-to: security-updates
         patterns:
-          - '@radix-ui/*'
+          - "@radix-ui/*"
       sanity:
         applies-to: security-updates
         patterns:
-          - 'sanity'
-          - '@sanity/vision'
+          - "sanity"
+          - "@sanity/vision"
       # scripts/lighthouse.mjs fails if the root lighthouse differs from the one @lhci/cli uses.
       lighthouse:
         applies-to: security-updates
         patterns:
-          - 'lighthouse'
-          - '@lhci/cli'
-          - 'chrome-launcher'
+          - "lighthouse"
+          - "@lhci/cli"
+          - "chrome-launcher"

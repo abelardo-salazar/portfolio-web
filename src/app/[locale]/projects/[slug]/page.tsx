@@ -169,7 +169,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             {/* The scores describe the live site: without a link there's nothing measured. */}
             {project.link && project.lighthouse && (
-              <ProjectLighthouse lighthouse={project.lighthouse} locale={locale} />
+              <ProjectLighthouse
+                lighthouse={project.lighthouse}
+                locale={locale}
+              />
             )}
 
             {isCoreUi && (

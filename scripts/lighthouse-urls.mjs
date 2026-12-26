@@ -22,14 +22,17 @@ async function getSlugs(baseUrl, locale) {
 
 export async function getLighthouseUrls(baseUrl) {
   const slugsByLocale = Object.fromEntries(
-    await Promise.all(LOCALES.map(async (l) => [l, await getSlugs(baseUrl, l)])),
+    await Promise.all(
+      LOCALES.map(async (l) => [l, await getSlugs(baseUrl, l)]),
+    ),
   );
 
   // Fail loudly instead of silently auditing fewer pages, e.g. if the listing
   // ever paginates or stops rendering its links on the server.
   const [first, ...rest] = LOCALES;
   const reference = [...slugsByLocale[first]].sort().join(",");
-  if (!reference) throw new Error(`No project links found in /${first}/projects`);
+  if (!reference)
+    throw new Error(`No project links found in /${first}/projects`);
   for (const l of rest) {
     if ([...slugsByLocale[l]].sort().join(",") !== reference) {
       throw new Error(`Project slugs differ between /${first} and /${l}`);
@@ -38,7 +41,9 @@ export async function getLighthouseUrls(baseUrl) {
 
   const slugs = slugsByLocale[first];
   if (slugs.includes(NOT_FOUND_MARKER)) {
-    throw new Error(`A project slug collides with the 404 probe "${NOT_FOUND_MARKER}"`);
+    throw new Error(
+      `A project slug collides with the 404 probe "${NOT_FOUND_MARKER}"`,
+    );
   }
   // Most recent project; picked by position so nothing is hardcoded.
   const representative = slugs[0];
@@ -66,7 +71,10 @@ export async function getLighthouseUrls(baseUrl) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   const baseUrl = process.argv[2] ?? "http://localhost:3000";
   console.log(JSON.stringify(await getLighthouseUrls(baseUrl), null, 2));
 }

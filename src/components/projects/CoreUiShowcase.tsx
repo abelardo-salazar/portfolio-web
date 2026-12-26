@@ -20,10 +20,7 @@ export const CoreUiShowcase = () => {
   const t = useTranslations("Projects.coreUiShowcase");
   const [value, setValue] = useState("Core UI");
 
-  const progress = Math.min(
-    100,
-    Math.round((value.length / MAX_CHARS) * 100),
-  );
+  const progress = Math.min(100, Math.round((value.length / MAX_CHARS) * 100));
 
   return (
     <section className="space-y-4">
@@ -69,7 +66,10 @@ export const CoreUiShowcase = () => {
                   {value.length}
                 </span>
               </div>
-              <Text size="sm" className="font-mono text-base-content/75 max-w-36">
+              <Text
+                size="sm"
+                className="font-mono text-base-content/75 max-w-36"
+              >
                 {t("progressLabel", { count: value.length, max: MAX_CHARS })}
               </Text>
             </div>
@@ -82,7 +82,9 @@ export const CoreUiShowcase = () => {
                 variant="primary"
                 size="sm"
                 onClick={() =>
-                  toast.info(t("toastTriggered", { variant: t("primaryAction") }))
+                  toast.info(
+                    t("toastTriggered", { variant: t("primaryAction") }),
+                  )
                 }
               >
                 {t("primaryAction")}
@@ -104,7 +106,9 @@ export const CoreUiShowcase = () => {
                 variant="outline"
                 size="sm"
                 onClick={() =>
-                  toast.info(t("toastTriggered", { variant: t("outlineAction") }))
+                  toast.info(
+                    t("toastTriggered", { variant: t("outlineAction") }),
+                  )
                 }
               >
                 {t("outlineAction")}
