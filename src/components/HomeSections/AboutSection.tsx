@@ -29,7 +29,7 @@ export const AboutSection = ({ profile }: AboutSectionProps) => {
     >
       <Container size="md">
         <div
-          className={`grid gap-12 items-center ${profile.image ? "lg:grid-cols-2" : ""}`}
+          className={`grid gap-12 items-center ${profile.image ? "lg:grid-cols-2" : "max-w-3xl mx-auto text-center md:text-left"}`}
         >
           <MotionReveal>
             <div className="space-y-6">
@@ -48,15 +48,21 @@ export const AboutSection = ({ profile }: AboutSectionProps) => {
           </MotionReveal>
 
           {profile.image && (
-            <MotionReveal delay={0.2}>
-              <div className="relative aspect-square max-w-md mx-auto lg:ml-auto w-full overflow-hidden rounded-2xl border border-primary/20 shadow-xl">
-                <Image
-                  src={profile.image}
-                  alt="Abelardo Salazar"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+            <MotionReveal delay={0.15}>
+              <div className="relative max-w-md mx-auto lg:ml-auto w-full">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-3 rounded-3xl bg-primary/10 blur-xl opacity-60 -z-10"
                 />
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-primary/20 shadow-xl">
+                  <Image
+                    src={profile.image}
+                    alt="Abelardo Salazar"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 90vw, 448px"
+                  />
+                </div>
               </div>
             </MotionReveal>
           )}

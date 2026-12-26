@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Mouse } from "lucide-react";
 import { scrollToSection } from "@/utils/scroll-to-section";
 
@@ -11,21 +11,29 @@ interface ScrollIndicatorProps {
 
 export const ScrollIndicator = ({ targetId }: ScrollIndicatorProps) => {
   const t = useTranslations("Hero");
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.button
-      initial={{ opacity: 0 }}
+      type="button"
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ delay: 1, duration: 1 }}
-      className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-base-content hover:text-primary transition-colors"
+      transition={
+        prefersReducedMotion ? { duration: 0 } : { delay: 0.8, duration: 0.6 }
+      }
+      className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 rounded-full p-2 text-base-content/75 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       onClick={(e) => scrollToSection(e, `#${targetId}`)}
       aria-label={t("scrollToNext")}
     >
       <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        animate={prefersReducedMotion ? undefined : { y: [0, 7, 0] }}
+        transition={
+          prefersReducedMotion
+            ? undefined
+            : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }
+        }
       >
-        <Mouse className="w-6 h-6" />
+        <Mouse className="w-5 h-5" />
       </motion.div>
     </motion.button>
   );

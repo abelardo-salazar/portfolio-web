@@ -20,6 +20,7 @@ import { siteConfig } from "@/config/site";
 import { contactSchema, ContactFormData } from "@/schemas/contact";
 import { sendContactAction } from "@/utils/send-contact";
 import { SocialLinks } from "../ui/SocialLinks";
+import { MotionReveal } from "../ui/MotionReveal";
 
 interface ContactSectionProps {
   compact?: boolean;
@@ -165,7 +166,9 @@ export const ContactSection = ({
       id="contact"
       className="py-16 md:py-24 scroll-mt-20 border-t border-base-content/10"
     >
-      <Container size="md">{content}</Container>
+      <Container size="md">
+        <MotionReveal>{content}</MotionReveal>
+      </Container>
     </section>
   );
 };

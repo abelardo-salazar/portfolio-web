@@ -17,6 +17,7 @@ import {
 } from "@/components/projects/ProjectDetails";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectLighthouse } from "@/components/projects/ProjectLighthouse";
+import { ReadingProgress } from "@/components/projects/ReadingProgress";
 import { getProjectExtension } from "@/components/projects/project-extensions";
 import { ContactSection } from "@/components/HomeSections/ContactSection";
 import { siteConfig } from "@/config/site";
@@ -95,6 +96,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen pt-32 pb-20">
+      <ReadingProgress />
       <Container size="md">
         <Link
           href={`/${locale}/projects`}
@@ -106,12 +108,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <div className="space-y-6 mb-12">
           <div className="flex justify-between items-center">
-            <Badge variant="secondary" size="md">
+            <Badge
+              variant="outline"
+              size="md"
+              className="border-primary/30 text-primary bg-primary/5"
+            >
               {project.year}
             </Badge>
             <div className="flex gap-3">
               {project.github && (
-                <Button variant="ghost" size="icon" asChild>
+                <Button variant="outline" size="icon" asChild>
                   <a
                     href={project.github}
                     target="_blank"
@@ -229,13 +235,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {prevProject ? (
               <Link
                 href={`/${locale}/projects/${prevProject.slug}`}
-                className="p-4 rounded-xl border border-base-content/10 hover:border-primary/40 transition-colors flex flex-col gap-1"
+                className="group p-4 rounded-xl border border-base-content/10 hover:border-primary/40 transition-colors flex flex-col gap-1"
               >
                 <span className="text-xs text-base-content/70 flex items-center gap-1">
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transform-none" />
                   {t("navigation.previous")}
                 </span>
-                <span className="font-bold text-base-content tracking-tight">
+                <span className="font-bold text-base-content tracking-tight group-hover:text-primary transition-colors">
                   {prevProject.title[l]}
                 </span>
               </Link>
@@ -246,13 +252,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {nextProject && (
               <Link
                 href={`/${locale}/projects/${nextProject.slug}`}
-                className="p-4 rounded-xl border border-base-content/10 hover:border-primary/40 transition-colors flex flex-col gap-1 sm:items-end sm:text-right"
+                className="group p-4 rounded-xl border border-base-content/10 hover:border-primary/40 transition-colors flex flex-col gap-1 sm:items-end sm:text-right"
               >
                 <span className="text-xs text-base-content/70 flex items-center gap-1">
                   {t("navigation.next")}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />
                 </span>
-                <span className="font-bold text-base-content tracking-tight">
+                <span className="font-bold text-base-content tracking-tight group-hover:text-primary transition-colors">
                   {nextProject.title[l]}
                 </span>
               </Link>

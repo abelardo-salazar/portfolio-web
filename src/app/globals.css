@@ -2,7 +2,12 @@
 @import "@abelardo-salazar/core-ui-design-system/tailwind.css";
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }

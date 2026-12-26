@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Container,
   Heading,
@@ -26,6 +27,7 @@ const ANNOUNCE_DEBOUNCE_MS = 500;
 export const ProjectBrowser = ({ projects }: { projects: Project[] }) => {
   const t = useTranslations("Projects");
   const locale = useLocale() as "es" | "en";
+  const prefersReducedMotion = useReducedMotion();
 
   const {
     search,
@@ -119,14 +121,37 @@ export const ProjectBrowser = ({ projects }: { projects: Project[] }) => {
           } gap-6 pt-8`}
         >
           {filteredProjects.length > 0 ? (
-            filteredProjects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                locale={locale}
-              />
-            ))
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  layout={!prefersReducedMotion}
+                  initial={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: 0, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: 0, scale: 0.98 }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.22, ease: "easeOut" }
+                  }
+                  className="h-full"
+                >
+                  <ProjectCard
+                    project={project}
+                    index={index}
+                    locale={locale}
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           ) : (
             <EmptyState size="md" className="col-span-full">
               <EmptyStateIcon>
