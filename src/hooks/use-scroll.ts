@@ -5,6 +5,7 @@ export const useScroll = (threshold: number = 20) => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > threshold);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [threshold]);

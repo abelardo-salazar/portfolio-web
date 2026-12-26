@@ -31,7 +31,7 @@ export async function generateMetadata({
 export default async function ProjectsPage() {
   const projects = await getProjects();
   return (
-    <div className="min-h-screen bg-base-100 mt-4">
+    <div className="min-h-screen bg-base-100 pt-8">
       <ProjectBrowser projects={projects} />
     </div>
   );

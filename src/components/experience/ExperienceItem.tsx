@@ -27,7 +27,7 @@ export const ExperienceItem = ({
   return (
     <TimelineItem>
       {/* Inside the item: MotionReveal renders a div, which can't be a child of the <ol>. */}
-      <MotionReveal delay={index * 0.1}>
+      <MotionReveal delay={Math.min(index * 0.06, 0.24)}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
           <div>
             <Text weight="bold" size="lg" className="leading-tight">
@@ -37,7 +37,12 @@ export const ExperienceItem = ({
               {company}
             </Text>
           </div>
-          <Badge variant={current ? "default" : "outline"}>{period}</Badge>
+          <Badge
+            variant={current ? "default" : "outline"}
+            className="self-start w-fit shrink-0"
+          >
+            {period}
+          </Badge>
         </div>
 
         <ul className="space-y-2 mb-4 list-disc pl-5 marker:text-primary">
@@ -53,7 +58,7 @@ export const ExperienceItem = ({
 
         <div className="flex flex-wrap gap-2">
           {skills.map((skill) => (
-            <Badge key={skill} variant="secondary">
+            <Badge key={skill} variant="outline">
               {skill}
             </Badge>
           ))}

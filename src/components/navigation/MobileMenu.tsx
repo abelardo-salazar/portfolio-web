@@ -37,6 +37,15 @@ export const MobileMenu = () => {
     }
   };
 
+  const isRouteActive = (href: string) => {
+    if (href === "/") {
+      return pathname === `/${locale}` || pathname === `/${locale}/`;
+    }
+    if (href.startsWith("#")) return false;
+    const targetPath = `/${locale}${href}`;
+    return pathname === targetPath || pathname.startsWith(`${targetPath}/`);
+  };
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -50,7 +59,7 @@ export const MobileMenu = () => {
         </Button>
       </SheetTrigger>
       <SheetContent side="right" closeLabel={t("closeMenu")}>
-        <SheetHeader className="text-left">
+        <SheetHeader className="text-left px-4">
           <SheetTitle className="text-xl font-bold tracking-tighter uppercase">
             {t("menu")}
           </SheetTitle>
@@ -59,24 +68,35 @@ export const MobileMenu = () => {
         <Separator />
 
         <SheetBody className="space-y-8">
-          <nav aria-label={t("mobileNavLabel")} className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                variant={"ghost"}
-                size="lg"
-                // lg brings px-8; keep md's inset so links align with the settings below.
-                className="justify-start text-lg px-4"
-                asChild
-              >
-                <Link
-                  href={`/${locale}${link.href}`}
-                  onClick={(e) => onNavClick(e, link.href, link.type)}
+          <nav
+            aria-label={t("mobileNavLabel")}
+            className="flex flex-col gap-1.5"
+          >
+            {navLinks.map((link) => {
+              const active = isRouteActive(link.href);
+              return (
+                <Button
+                  key={link.href}
+                  variant="ghost"
+                  size="lg"
+                  // lg brings px-8; keep md's inset so links align with the header & settings.
+                  className={`justify-start text-lg px-4 ${
+                    active
+                      ? "bg-primary/10 text-primary border border-primary/20"
+                      : ""
+                  }`}
+                  asChild
                 >
-                  {t(link.labelKey)}
-                </Link>
-              </Button>
-            ))}
+                  <Link
+                    href={`/${locale}${link.href}`}
+                    aria-current={active ? "page" : undefined}
+                    onClick={(e) => onNavClick(e, link.href, link.type)}
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                </Button>
+              );
+            })}
           </nav>
 
           <Separator />
